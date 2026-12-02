@@ -1,0 +1,1255 @@
+<!doctype html>
+<html lang="is">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Viss – snjalltækjatrygging (mockup, drög 6)</title>
+<meta name="robots" content="noindex">
+<style>
+@font-face{font-family:"Outfit";src:url("assets/Outfit.ttf") format("truetype");font-weight:100 900;font-display:swap}
+:root{
+  --bg:#0a080b; --panel:#131015; --panel2:#1a161c; --line:rgba(255,255,255,.1); --line2:rgba(255,255,255,.16);
+  --text:#f6f2f5; --muted:#aaa2ab; --faint:#787079;
+  --red:#F22E45; --plum:#7C1A52; --pink:#FEBACA; --ink:#141216;
+  --r:22px; --rb:12px; --wrap:min(1180px, 100% - 64px);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:84px;background:var(--bg);overflow-x:hidden;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Outfit","Avenir Next",system-ui,sans-serif;font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font-weight:600;line-height:1.05;letter-spacing:-.03em;text-wrap:balance}
+h2{font-size:clamp(32px,4vw,56px)}
+h3{font-size:20px;letter-spacing:-.012em;line-height:1.2}
+.wrap{width:var(--wrap);margin-inline:auto;position:relative;z-index:2}
+.eyebrow{font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--pink)}
+.lede{font-size:19px;color:var(--muted);max-width:54ch;line-height:1.5}
+.ast{color:var(--red);font-weight:600}
+section{padding-block:clamp(72px,9vw,128px)}
+.head{display:grid;gap:14px;margin-bottom:clamp(32px,4vw,56px);max-width:760px}
+.head.c{margin-inline:auto;text-align:center;justify-items:center}
+
+/* 3D canvas: fixed, above section backgrounds, below content */
+#gl{position:fixed;top:0;left:0;width:100%;height:100vh;height:100lvh;z-index:1;pointer-events:none;opacity:0;transition:opacity .25s ease}
+.has3d #gl{opacity:1}
+.a3d{aspect-ratio:1;width:min(440px,100%);justify-self:center;position:relative}
+.a3d img{width:86%;margin:7% auto 0;transition:opacity .4s}
+.has3d .a3d img,.haslogo .a-logo img{opacity:0}
+[data-fx]{will-change:transform,opacity;transform-style:preserve-3d;backface-visibility:hidden}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:52px;padding:0 24px;border-radius:var(--rb);font:600 16.5px/1 "Outfit",sans-serif;text-decoration:none;border:1px solid transparent;cursor:pointer;white-space:nowrap;transition:background .15s ease,border-color .15s ease,transform .15s ease}
+.btn svg{width:17px;height:17px;flex:none}
+.btn-red{background:var(--red);color:#fff;box-shadow:0 10px 34px -12px rgba(242,46,69,.8)}
+.btn-red:hover{background:#ff3d54}
+.btn-white{background:#fff;color:var(--ink)}
+.btn-line{border-color:var(--line2);color:#fff;background:rgba(255,255,255,.04)}
+.btn-line:hover{border-color:rgba(255,255,255,.5)}
+.btn-sm{min-height:42px;padding:0 18px;font-size:15px;box-shadow:none}
+.tag{font-size:11.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;background:rgba(255,255,255,.08);color:var(--muted);border-radius:6px;padding:5px 9px;white-space:nowrap}
+
+/* nav */
+.navbar{position:fixed;top:0;left:0;right:0;z-index:30;transition:background .25s,border-color .25s;border-bottom:1px solid transparent}
+.navbar.on{background:rgba(10,8,11,.72);backdrop-filter:saturate(1.4) blur(16px);-webkit-backdrop-filter:saturate(1.4) blur(16px);border-color:var(--line)}
+.nav{display:flex;align-items:center;gap:36px;height:72px}
+.nav .logo img{height:34px;width:auto}
+.nav ul{display:flex;gap:30px;list-style:none;margin:0;padding:0;font-size:15.5px;font-weight:500}
+.nav ul a{text-decoration:none;color:var(--muted)}
+.nav ul a:hover{color:#fff}
+.nav .act{margin-left:auto;display:flex;align-items:center;gap:10px}
+.lang{font-size:14px;font-weight:500;color:var(--muted);margin-right:10px;text-decoration:none}
+.burger{display:none;width:42px;height:42px;border-radius:var(--rb);border:1px solid var(--line2);background:rgba(255,255,255,.04);padding:0;cursor:pointer;place-items:center}
+.burger span,.burger span::before{content:"";display:block;width:17px;height:1.5px;background:#fff}
+.burger span::before{transform:translateY(6px)}
+.burger span{transform:translateY(-3px)}
+.mobnav{display:none}
+
+/* hero */
+.hero{position:relative;min-height:100vh;min-height:100svh;display:grid;align-items:center;padding-block:120px 72px;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:
+  radial-gradient(52% 60% at 78% 46%, rgba(163,31,107,.55) 0, rgba(163,31,107,0) 70%),
+  radial-gradient(36% 44% at 96% 88%, rgba(242,46,69,.5) 0, rgba(242,46,69,0) 70%),
+  radial-gradient(40% 50% at 60% 0%, rgba(91,26,110,.5) 0, rgba(91,26,110,0) 70%)}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(118deg, rgba(124,26,82,0) 30%, #6a1a66 60%, #F22E45 100%);-webkit-mask-image:radial-gradient(circle at 50% 50%, #000 1px, transparent 1.6px);mask-image:radial-gradient(circle at 50% 50%, #000 1px, transparent 1.6px);-webkit-mask-size:8px 8px;mask-size:8px 8px;opacity:.55}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,4vw,64px);align-items:center}
+.hero h1{font-size:clamp(46px,6.6vw,104px);letter-spacing:-.045em;line-height:.98;margin-block:20px 24px}
+.hero h1 em{font-style:normal;background:linear-gradient(100deg,#ff8a5c,var(--red) 45%,#d0247e);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .sub{font-size:clamp(18px,1.55vw,22px);color:#d8cfd6;max-width:34ch;line-height:1.45}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:34px}
+.facts{margin-top:48px;display:grid;grid-template-columns:repeat(3,auto);justify-content:start}
+.facts div{display:grid;gap:2px;align-content:start;padding-right:36px}
+.facts div+div{padding-left:36px;border-left:1px solid var(--line2)}
+.facts b{font-size:26px;font-weight:600;letter-spacing:-.025em;line-height:1.1}
+.facts span{font-size:14.5px;color:var(--muted)}
+.scrollhint{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);z-index:2;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--faint);display:grid;justify-items:center;gap:10px}
+.scrollhint i{width:1px;height:34px;background:linear-gradient(#fff,transparent);animation:hint 2s ease-in-out infinite}
+@keyframes hint{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* partners */
+.partners{border-block:1px solid var(--line);position:relative;background:var(--bg)}
+.partners .wrap{display:grid;grid-template-columns:repeat(3,1fr)}
+.partners div{padding:24px 0;display:grid;gap:12px;align-content:start}
+.partners .lg{display:flex;flex-wrap:wrap;align-items:center;gap:14px 30px;margin:0;min-height:38px}
+.partners .lg img{height:var(--h,22px);width:auto;max-width:none;opacity:.88}
+.partners .lg img.mono{filter:brightness(0) invert(1)}
+.partners div+div{padding-left:36px;border-left:1px solid var(--line)}
+.partners span{font-size:12.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--faint)}
+.partners b{font-size:18px;font-weight:500;letter-spacing:-.01em;color:#e6dfe4}
+.partners i{font-style:normal;color:#5a525b;padding-inline:8px}
+
+/* beats */
+.beats{padding:0}
+.beat{min-height:92vh;display:grid;align-items:center;padding-block:48px;position:relative}
+.beat::before{content:"";position:absolute;inset:0;background:radial-gradient(34% 46% at 27% 50%, rgba(163,31,107,.42), rgba(124,26,82,0) 70%)}
+.beat:not(.flip)::before{background:radial-gradient(34% 46% at 73% 50%, rgba(242,46,69,.3), rgba(124,26,82,0) 70%)}
+.beat .wrap{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,80px);align-items:center}
+.beat.flip .txt{order:2}
+.beat small{font-size:14px;font-weight:600;letter-spacing:.14em;color:var(--faint);display:block;margin-bottom:18px;font-variant-numeric:tabular-nums}
+.beat h2{font-size:clamp(44px,6.4vw,100px);letter-spacing:-.045em;line-height:.98}
+.beat p{font-size:clamp(18px,1.5vw,22px);color:var(--muted);max-width:30ch;margin-top:22px;line-height:1.45}
+
+/* cards */
+.card{background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.02));border:1px solid var(--line);border-radius:var(--r)}
+.glow{position:relative}
+.glow::before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;background:linear-gradient(140deg,rgba(255,138,92,.9),rgba(242,46,69,.9) 40%,rgba(124,26,82,.2) 75%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+
+/* calculator */
+.calcsec{position:relative}
+.calcsec::before{content:"";position:absolute;inset:0;background:radial-gradient(40% 50% at 50% 55%, rgba(124,26,82,.5), rgba(124,26,82,0) 70%)}
+.persp{perspective:1400px;display:grid;justify-items:center}
+.calc{width:min(560px,100%);padding:30px;display:grid;gap:20px;background:rgba(22,18,24,.82);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-radius:26px;transition:transform .12s ease-out;box-shadow:0 60px 120px -50px rgba(242,46,69,.45)}
+.calc-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.calc h3{font-size:22px}
+.tabs,.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;background:rgba(255,255,255,.07);border-radius:11px;padding:3px}
+.tabs button,.seg button{border:0;background:none;border-radius:8px;min-height:42px;font:500 15px "Outfit",sans-serif;color:var(--muted);cursor:pointer;white-space:nowrap}
+.tabs button[aria-selected="true"],.seg button[aria-pressed="true"]{background:#fff;color:var(--ink);font-weight:600}
+.price-row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:15px;color:var(--muted)}
+.price-row output{font-size:21px;font-weight:600;color:#fff;font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;accent-color:var(--red);height:26px;margin:4px 0 0}
+.res{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:14px}
+.res div{padding:16px 18px;display:grid;gap:4px}
+.res div+div{border-left:1px solid var(--line)}
+.res div>span{font-size:13.5px;color:var(--muted)}
+.res b{font-size:30px;font-weight:600;letter-spacing:-.03em;font-variant-numeric:tabular-nums;line-height:1.1;white-space:nowrap}
+.res b small{font-size:14px;font-weight:500;letter-spacing:0;color:var(--muted)}
+.calc .btn{width:100%}
+.fine{font-size:13px;color:var(--faint);text-align:center;margin-top:-6px}
+
+/* scenario */
+.seg{display:inline-grid;grid-template-columns:none;grid-auto-flow:column;margin-bottom:20px;max-width:100%}
+.seg button{padding:0 20px}
+.scn{display:grid;grid-template-columns:1fr 1fr;gap:16px;perspective:1600px}
+.scn>div{padding:clamp(24px,3vw,40px);display:grid;gap:20px;align-content:space-between;min-height:260px}
+.scn .yes{background:linear-gradient(150deg,rgba(242,46,69,.22),rgba(124,26,82,.18) 60%,rgba(255,255,255,.02))}
+.scn small{font-size:12.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--faint)}
+.scn .yes small{color:var(--pink)}
+.scn b{display:block;font-size:clamp(38px,4.8vw,66px);font-weight:600;letter-spacing:-.04em;line-height:1.04;margin-top:10px;font-variant-numeric:tabular-nums}
+.scn .no b{color:#8f8791}
+.scn .ast{font-size:.42em;vertical-align:super}
+.scn p{font-size:17px;color:var(--muted);max-width:40ch}
+.scn .yes p{color:#e4dbe1}
+
+/* coverage */
+.cov{display:grid;grid-template-columns:1fr 1fr;gap:16px;perspective:1600px}
+.cov>div{padding:34px}
+.cov h3{margin-bottom:18px}
+.cov ul{list-style:none;margin:0;padding:0;display:grid;gap:13px;font-size:17px}
+.cov li{padding-left:32px;position:relative;line-height:1.4}
+.cov li span{display:block;color:var(--muted);font-size:15.5px}
+.cov li::before{content:"";position:absolute;left:0;top:2px;width:20px;height:20px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23FEBACA' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 10.5l4 4 8-9'/%3E%3C/svg%3E") center/100% no-repeat}
+.cov .nope li::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23787079' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M5.5 5.5l9 9M14.5 5.5l-9 9'/%3E%3C/svg%3E")}
+.cov .nope li{color:var(--muted)}
+
+/* home insurance */
+.dep{padding:clamp(22px,3vw,38px);display:grid;gap:26px}
+.dep-q{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 24px;font-size:18px;font-weight:500}
+.dep-q output{font-size:clamp(26px,2.8vw,36px);font-weight:600;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.dep-scale{display:flex;justify-content:space-between;font-size:13px;color:var(--faint);margin-top:2px}
+.dep-out{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.dep-out>div{padding:26px;display:grid;gap:8px;align-content:start;border-radius:16px;border:1px solid var(--line)}
+.dep-out .v{background:linear-gradient(150deg,rgba(242,46,69,.22),rgba(124,26,82,.18) 60%,rgba(255,255,255,.02));border-color:rgba(242,46,69,.4)}
+.dep-out small{font-size:12.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--faint)}
+.dep-out .v small{color:var(--pink)}
+.dep-out b{font-size:clamp(32px,3.8vw,50px);font-weight:600;letter-spacing:-.035em;line-height:1.06;font-variant-numeric:tabular-nums}
+.dep-out p{font-size:16.5px;color:var(--muted)}
+.dep-out .v p{color:#e4dbe1}
+.meter{margin-top:10px;display:grid;gap:8px;font-size:14.5px;color:var(--muted)}
+.meter div{display:flex;justify-content:space-between;gap:12px}
+.meter div b{font-size:14.5px;letter-spacing:0;font-weight:600;color:#fff}
+.meter i{display:block;height:6px;border-radius:999px;background:rgba(255,255,255,.1);overflow:hidden}
+.meter i::after{content:"";display:block;height:100%;width:var(--w,100%);background:#fff;border-radius:999px;transition:width .25s ease}
+.dep .note{font-size:13.5px;color:var(--faint)}
+.cmp{margin-top:16px;overflow:hidden}
+.cmp .row{display:grid;grid-template-columns:.8fr 1.1fr 1.1fr;border-top:1px solid var(--line)}
+.cmp .row:first-child{border-top:0}
+.cmp .row>*{padding:18px 24px;font-size:16.5px}
+.cmp .row>:first-child{font-weight:600}
+.cmp .row>:nth-child(2){background:rgba(242,46,69,.09);font-weight:500;border-inline:1px solid var(--line)}
+.cmp .row>:nth-child(3){color:var(--muted)}
+.cmp .hd>*{font-size:12.5px !important;font-weight:600 !important;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);padding-block:14px !important}
+.cmp .hd img{height:22px;width:auto}
+.cmp i{display:none;font-style:normal}
+
+/* claims */
+.claims{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(32px,6vw,88px);align-items:center}
+.steps{list-style:none;margin:0 0 30px;padding:0;display:grid;counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:36px 1fr;gap:18px;padding:20px 0;border-top:1px solid var(--line);align-items:start}
+.steps li:last-child{border-bottom:1px solid var(--line)}
+.steps li::before{content:counter(s);width:36px;height:36px;border-radius:50%;border:1px solid var(--line2);display:grid;place-items:center;font-weight:600;font-size:15.5px}
+.steps p{color:var(--muted);font-size:16.5px;margin-top:3px}
+.svc{margin-top:18px;font-size:15px;color:var(--faint)}
+.device{perspective:1400px;display:grid;justify-items:center;position:relative}
+.device::before{content:"";position:absolute;inset:8% 0;background:radial-gradient(50% 50% at 50% 50%, rgba(242,46,69,.42), rgba(124,26,82,.2) 50%, transparent 72%)}
+.phone{position:relative;width:min(320px,100%);background:#060507;border-radius:46px;padding:9px;box-shadow:0 0 0 1px rgba(255,255,255,.18),0 60px 100px -40px rgba(0,0,0,.9)}
+.screen{background:#fff;color:var(--ink);border-radius:38px;padding:50px 20px 22px;position:relative;display:grid;gap:16px}
+.screen::before{content:"";position:absolute;top:12px;left:50%;transform:translateX(-50%);width:92px;height:24px;border-radius:999px;background:#060507}
+.screen .tag{background:#f4f1f2;color:#625c66}
+.trk-top{display:flex;justify-content:space-between;align-items:center;font-weight:600;font-size:15px}
+.trk-card{border:1px solid #e6e1e4;border-radius:14px;padding:14px 16px;display:grid;gap:2px}
+.trk-card b{font-size:16.5px;font-weight:600}
+.trk-card span{font-size:13.5px;color:#625c66}
+.trk{list-style:none;margin:2px 0;padding:0;display:grid}
+.trk li{display:grid;grid-template-columns:22px 1fr;gap:14px;padding-bottom:18px;position:relative;font-size:15.5px;font-weight:600}
+.trk li span{display:block;font-size:13.5px;font-weight:400;color:#625c66}
+.trk li::before{content:"";width:22px;height:22px;border-radius:50%;background:var(--ink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6.5 11.4l3 3 6-6.6'/%3E%3C/svg%3E") center/100% no-repeat;position:relative;z-index:1}
+.trk li::after{content:"";position:absolute;left:10px;top:22px;bottom:0;width:1.5px;background:var(--ink)}
+.trk li:last-child{padding-bottom:0}
+.trk li:last-child::after{display:none}
+.trk li.now::before{background:var(--red);box-shadow:0 0 0 4px rgba(242,46,69,.18)}
+.trk li.now::after{background:#e6e1e4}
+.trk li.todo{color:#8b858e}
+.trk li.todo::before{background:#fff;border:1.5px solid #cfc8cd}
+.loan{background:#f4f1f2;border-radius:12px;padding:12px 16px;font-size:14.5px;font-weight:500;display:flex;justify-content:space-between;gap:10px}
+.loan span:last-child{font-weight:600}
+
+/* big scrolling line */
+.line{overflow:hidden;padding-block:clamp(24px,4vw,56px);border-block:1px solid var(--line);position:relative;background:var(--bg)}
+.line div{white-space:nowrap;font-size:clamp(64px,11vw,180px);font-weight:700;letter-spacing:-.05em;line-height:1;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.28);will-change:transform;position:relative;z-index:2}
+.line em{font-style:normal;color:var(--red);-webkit-text-stroke:0}
+
+/* campaign */
+.camp{position:relative;overflow:hidden}
+.camp::before{content:"";position:absolute;inset:0;background:radial-gradient(50% 45% at 50% 70%, rgba(163,31,107,.5), transparent 70%)}
+.camp h2{font-size:clamp(48px,7vw,110px);font-weight:700;letter-spacing:-.045em}
+.camp h2 em{font-style:normal;color:var(--red)}
+.stagewrap{perspective:1600px;margin-top:clamp(28px,4vw,56px)}
+.tv{border-radius:18px;overflow:hidden;border:1px solid rgba(255,255,255,.2);box-shadow:0 80px 140px -50px rgba(242,46,69,.5),0 40px 80px -30px rgba(0,0,0,.9);transform-origin:50% 100%;max-width:1040px;margin-inline:auto}
+
+/* pitch */
+.pitch{border:1px dashed rgba(255,255,255,.28);border-radius:26px;padding:clamp(24px,4vw,48px);display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:44px;align-items:start}
+.pitch .flag{display:inline-block;background:#fff;color:var(--ink);font-size:11.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;border-radius:6px;padding:6px 10px;margin-bottom:18px}
+.pitch h2{font-size:clamp(26px,3vw,38px);margin-bottom:14px}
+.pitch p{color:var(--muted)}
+.pitch ul{margin:18px 0 0;padding:0;list-style:none;display:grid;gap:9px;font-size:16.5px}
+.pitch li{padding-left:22px;position:relative}
+.pitch li::before{content:"";position:absolute;left:2px;top:.62em;width:6px;height:6px;border-radius:50%;background:var(--red)}
+.dash{padding:24px;display:grid;gap:22px}
+.dash-top{display:flex;justify-content:space-between;align-items:center;gap:12px;font-weight:600;font-size:16px}
+.bars{display:grid;gap:14px}
+.bar{display:grid;grid-template-columns:1fr auto;gap:6px 14px;align-items:baseline;font-size:15px}
+.bar b{font-variant-numeric:tabular-nums;font-size:16px;font-weight:600}
+.bar i{grid-column:1/-1;height:6px;border-radius:999px;background:rgba(255,255,255,.1);overflow:hidden;display:block}
+.bar i::after{content:"";display:block;height:100%;width:var(--w);border-radius:999px;background:#fff}
+.funnel{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-radius:12px}
+.funnel div{padding:14px;display:grid;gap:2px}
+.funnel div+div{border-left:1px solid var(--line)}
+.funnel b{font-size:22px;font-weight:600;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.funnel span{font-size:13px;color:var(--muted);line-height:1.25}
+
+/* faq */
+.faq-grid{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:56px;align-items:start}
+.faq details{border-top:1px solid var(--line)}
+.faq details:last-child{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:22px 0;font-weight:600;font-size:18.5px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";flex:none;width:9px;height:9px;border-right:1.5px solid #fff;border-bottom:1.5px solid #fff;transform:rotate(45deg) translate(-3px,-3px);transition:transform .2s}
+details[open]>summary::after{transform:rotate(-135deg) translate(-3px,-3px)}
+.faq details p{color:var(--muted);padding:0 40px 24px 0;max-width:62ch}
+
+/* final + footer */
+.final{position:relative;text-align:center;overflow:hidden;padding-block:clamp(72px,9vw,120px) clamp(88px,10vw,140px)}
+.final::before{content:"";position:absolute;inset:0;background:radial-gradient(55% 55% at 50% 38%, rgba(163,31,107,.6), transparent 70%)}
+.final::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg, rgba(124,26,82,0) 20%, #6a1a66 70%, #F22E45 100%);-webkit-mask-image:radial-gradient(circle at 50% 50%, #000 1px, transparent 1.6px);mask-image:radial-gradient(circle at 50% 50%, #000 1px, transparent 1.6px);-webkit-mask-size:8px 8px;mask-size:8px 8px;opacity:.5}
+.final .wrap{display:grid;justify-items:center;gap:22px}
+.a-logo{width:min(620px,88%);aspect-ratio:1227/640;position:relative;margin-bottom:8px}
+.a-logo img{width:100%;transition:opacity .4s}
+.final h2{font-size:clamp(44px,6.4vw,96px);font-weight:700;letter-spacing:-.045em}
+.final p{color:#d8cfd6;font-size:20px}
+footer{background:#060507;color:rgba(255,255,255,.6);padding-block:60px 36px;font-size:15.5px;position:relative;z-index:2}
+.foot{display:grid;grid-template-columns:1.3fr repeat(3,1fr);gap:40px}
+.foot img{height:84px;width:auto}
+.foot h4{margin:0 0 14px;color:#fff;font-size:12.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase}
+.foot ul{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+.foot a{text-decoration:none}
+.foot a:hover{color:#fff}
+.legal{margin-top:44px;padding-top:22px;border-top:1px solid rgba(255,255,255,.12);display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 32px;font-size:13.5px}
+.draft{margin-top:18px;font-size:13px;color:rgba(255,255,255,.42)}
+.sticky{display:none}
+
+/* ---- sími / létt útgáfa ---- */
+section,.hero,.beats,.partners,.line,.final{overflow-x:hidden;overflow-x:clip}
+.lite .card,.lite .partners,.lite .line,.lite .navbar.on,.lite .sticky{backdrop-filter:none !important;-webkit-backdrop-filter:none !important}
+.lite .card{background:rgba(20,16,22,.92)}
+.lite .scn .yes,.lite .dep-out .v{background:linear-gradient(150deg,#4a1226,#33122e 60%,#1a141c)}
+.lite .partners,.lite .line{background:rgba(10,8,11,.9)}
+.lite .navbar.on{background:rgba(10,8,11,.94)}
+.lite .sticky{background:rgba(10,8,11,.96)}
+.lite #halo{filter:none;background:radial-gradient(circle, rgba(242,46,69,.42), rgba(163,31,107,.22) 38%, rgba(124,26,82,0) 68%)}
+.lite [data-fx]{will-change:auto}
+/* ---- drög 6 ---- */
+.hero-c h1{font-size:clamp(46px,6.6vw,100px) !important;font-weight:700;margin-block:4px 18px !important}
+.hero-c .a-rig{width:min(720px,84vw)}
+.final h2{font-size:clamp(38px,5.4vw,80px)}
+#a-calc{position:absolute;width:150px;left:-2%;top:-6%}
+.pphone{width:min(350px,100%)}
+.pcalc{gap:15px}
+.pcalc h3{font-size:21px}
+.pcalc .tabs{background:#f4f1f2}
+.pcalc .tabs button{color:#625c66;min-height:40px;font-size:14.5px}
+.pcalc .tabs button[aria-selected="true"]{background:var(--ink);color:#fff}
+.pcalc .price-row{color:#625c66;font-size:14.5px}
+.pcalc .price-row output{color:var(--ink);font-size:20px}
+.pcalc .res,.pcalc .res div+div{border-color:#e6e1e4}
+.pcalc .res div{padding:13px 14px}
+.pcalc .res div>span{color:#625c66;font-size:13px}
+.pcalc .res b{font-size:24px}
+.pcalc .res b small{color:#625c66}
+.pcalc .btn{width:100%;min-height:50px;box-shadow:none}
+.pcalc .fine{color:#8b858e;font-size:12.5px;margin-top:-4px}
+.calcsec .facts{grid-template-columns:repeat(3,auto)}
+/* ---- drög 5 ---- */
+#prog{position:fixed;top:0;left:0;right:0;height:2px;z-index:50;background:linear-gradient(90deg,#ff8a5c,var(--red),#d0247e);transform-origin:0 50%;transform:scaleX(0)}
+#lvh{position:fixed;top:0;left:0;width:0;height:100vh;height:100lvh;visibility:hidden;pointer-events:none}
+#halo{position:fixed;left:0;top:0;width:200px;height:200px;transform-origin:0 0;z-index:1;pointer-events:none;border-radius:50%;opacity:0;background:radial-gradient(circle, rgba(242,46,69,.6), rgba(163,31,107,.34) 42%, rgba(124,26,82,0) 70%);filter:blur(28px);will-change:transform,width,height}
+.has3d #halo{opacity:1}
+.has3d .hero::after,.has3d .final::after{display:none}
+.hero-c{text-align:center;padding-block:92px 72px}
+.hero-c .wrap{display:grid;justify-items:center}
+.a-rig{width:min(640px,80vw);aspect-ratio:1227/640;position:relative}
+.a-rig img{width:100%;transition:opacity .4s}
+.a-rig img{opacity:1}
+@keyframes fb{to{opacity:1}}
+.has3d .a-rig img{opacity:0;transition:opacity .25s ease}
+.no3d .a-rig img{opacity:1}
+.hero-c h1{font-size:clamp(34px,4.8vw,70px);letter-spacing:-.04em;line-height:1.03;margin-block:6px 16px}
+.hero-c .sub{max-width:46ch}
+.hero-c .cta{justify-content:center;margin-top:26px}
+.hero-c .facts{justify-content:center;margin-top:36px;text-align:left}
+.w{display:inline-block;white-space:nowrap;perspective:700px}
+.ch{display:inline-block;transform-origin:50% 100%;will-change:transform,opacity;backface-visibility:hidden}
+.card{position:relative;background:rgba(20,16,22,.66);backdrop-filter:blur(12px) saturate(1.3);-webkit-backdrop-filter:blur(12px) saturate(1.3)}
+.card::after{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(460px circle at var(--mx,50%) var(--my,-60%), rgba(255,255,255,.1), transparent 62%);pointer-events:none;opacity:0;transition:opacity .35s}
+.card:hover::after{opacity:1}
+.scn .yes,.dep-out .v{background:linear-gradient(150deg,rgba(242,46,69,.3),rgba(124,26,82,.3) 60%,rgba(20,16,22,.6))}
+.partners,.line{background:rgba(10,8,11,.55);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.partners .wrap,.line div{z-index:2}
+
+@media (max-width:980px){
+  :root{--wrap:min(1180px, 100% - 40px)}
+  .nav{height:64px;gap:12px}
+  .nav ul,.nav .act .btn-line,.lang{display:none}
+  .nav .logo img{height:30px}
+  .burger{display:grid}
+  .navbar.open{background:rgba(10,8,11,.96)}
+  .mobnav.open{display:grid;padding:4px 0 14px}
+  .mobnav a{text-decoration:none;font-size:18px;font-weight:500;padding:13px 0;border-top:1px solid var(--line)}
+  .hero{padding-block:96px 64px;align-items:start}
+  .hero-grid,.claims,.pitch,.faq-grid{grid-template-columns:1fr}
+  .hero-grid .a3d{order:-1;width:min(250px,62%);justify-self:end;margin-bottom:-54px;margin-right:-10px}
+  .hero .sub{max-width:none}
+  .cta .btn{flex:1 1 100%}
+  .facts{grid-template-columns:repeat(3,1fr);margin-top:36px}
+  .facts div{padding-right:12px}
+  .facts div+div{padding-left:14px}
+  .facts b{font-size:19px;white-space:nowrap}
+  .facts span{font-size:13.5px}
+  .scrollhint{display:none}
+  .partners .wrap{grid-template-columns:1fr}
+  .partners div{padding:18px 0}
+  .partners div+div{padding-left:0;border-left:0;border-top:1px solid var(--line)}
+  .beat{min-height:86vh}
+  .beat .wrap{grid-template-columns:1fr;gap:8px}
+  .beat .a3d{order:-1;width:min(260px,64%)}
+  .beat::before,.beat:not(.flip)::before{background:radial-gradient(60% 34% at 50% 30%, rgba(163,31,107,.42), rgba(124,26,82,0) 70%)}
+  .beat.flip .txt{order:0}
+  .foot{grid-template-columns:1fr 1fr}
+  .foot>:first-child{grid-column:1/-1}
+  footer{padding-bottom:108px}
+  .sticky{display:grid;grid-template-columns:1fr 1.4fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:40;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(10,8,11,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line)}
+  .sticky .btn{min-height:48px;padding:0 12px;font-size:15.5px;box-shadow:none}
+}
+@media (max-width:640px){
+  .seg{display:flex;overflow-x:auto;scrollbar-width:none;margin-inline:-20px;border-radius:0;padding-inline:20px;background:none;gap:6px}
+  .seg::-webkit-scrollbar{display:none}
+  .seg button{flex:none;background:rgba(255,255,255,.07);padding:0 16px}
+  .scn,.cov,.dep-out{grid-template-columns:1fr}
+  .scn>div{min-height:0}
+  .cov>div{padding:24px}
+  .calc{padding:20px}
+  .res div{padding:12px 14px}
+  .res b{font-size:23px}
+  .cmp{border:0;background:none;display:grid;gap:12px;border-radius:0;overflow:visible}
+  .cmp .hd{display:none}
+  .cmp .row{grid-template-columns:1fr;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:rgba(255,255,255,.03)}
+  .cmp .row>*{padding:12px 18px;font-size:16px}
+  .cmp .row>:first-child{padding-bottom:6px;font-size:17px}
+  .cmp .row>:nth-child(2){border-inline:0;border-block:1px solid var(--line)}
+  .cmp i{display:block;font-size:11.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);margin-bottom:2px}
+  .funnel{grid-template-columns:1fr 1fr}
+  .funnel div:nth-child(3){border-left:0}
+  .funnel div:nth-child(n+3){border-top:1px solid var(--line)}
+  .faq summary{font-size:17.5px;padding:19px 0}
+  .faq details p{padding-right:0}
+  .foot{gap:30px 20px}
+}
+@media (max-width:980px){
+  .calcsec .device{position:static;perspective:none}
+  .calcsec .device::before{display:none}
+  #a-calc{display:none}
+  .beat{min-height:62svh;padding-block:0 8svh;align-items:end}
+  .beat::before,.beat:not(.flip)::before{display:none}
+  .beat .a3d{display:none}
+  .beat:first-child{min-height:100svh}
+  .beat h2{font-size:clamp(40px,11vw,60px)}
+  .hero{min-height:92svh}
+  .hero-c{padding-block:88px 56px}
+  .a-rig{width:min(420px,88vw)}
+  .hero-c .facts{text-align:left}
+}
+details.more>summary{display:none}
+/* ================= SÍMI: einfalt og létt. Engin WebGL og engin rammaspjöld; logoið er fimm litlar myndir (einn stafur hver) sem detta í sundur. ================= */
+.mlogo,.mbeats{display:none}
+.m .beats{display:none}
+.m #gl,.m #halo{display:none}
+.m .hero::after,.m .final::after{-webkit-mask-image:none;mask-image:none;background:radial-gradient(circle,rgba(242,46,69,.34) 1px,transparent 1.6px) 0 0/8px 8px;opacity:.45}
+/* hero: skjárinn festist stutta stund og stafirnir detta niður, einn af öðrum */
+.m .hero{display:block;height:165svh;min-height:0;padding:0;overflow:visible;overflow-x:clip}
+.m #herowrap{position:sticky;top:0;height:100svh;width:100%;max-width:none;margin:0;display:grid;align-content:center;justify-items:center;gap:0;padding-top:40px}
+.m .a-rig>img{display:none}
+.m .a-rig{width:min(62vw,300px);max-width:none;aspect-ratio:800/440;margin:0 0 10px}
+.m .mlogo{display:block;position:absolute;inset:0}
+.m .mlogo .lt{position:absolute;inset:0;width:100%;height:100%;will-change:transform,opacity}
+.m .hero-c h1,.m .hero-c .sub,.m .hero-c .cta{position:relative;z-index:2;width:calc(100vw - 40px);max-width:none;will-change:transform,opacity}
+/* kostirnir: sex punktar sem opnast við smell */
+.m .mbeats{display:block;position:relative}
+/* ---- róleg forsíða á síma: minna efni beint, meira á bak við smell ---- */
+.m section{padding-block:52px}
+.m .hero::before{opacity:.55}
+.m .hero::after,.m .final::after,.m .calcsec::before,.m .camp::before,.m .device::before{display:none}
+.m .final::before{opacity:.5}
+.m .line{display:none}
+.m .calcsec .facts{display:none}
+.m .partners div{padding:16px 0;gap:10px}
+.m .partners .lg{gap:12px 24px;min-height:0}
+.m .partners .lg img{height:calc(var(--h,22px)*.82)}
+.m .mbeats{padding-block:52px 12px}
+.m .mbeats .wrap{display:block}
+.m .mbeats .head{margin-bottom:14px}
+.m .mk{border-top:1px solid var(--line);padding:20px 0 22px}
+.m .mk h3{font-size:21px;letter-spacing:-.015em}
+.m .mk p{color:var(--muted);font-size:17px;margin-top:6px;max-width:36ch}
+.m .pt{border-top:1px solid var(--line)}
+.m .pt:last-child{border-bottom:1px solid var(--line)}
+.m .pt summary,.m details.more>summary,.m .cov h3{list-style:none;cursor:pointer;display:flex;align-items:center;gap:14px;font-weight:600;-webkit-tap-highlight-color:transparent}
+.m .pt summary::-webkit-details-marker,.m details.more>summary::-webkit-details-marker{display:none}
+.m .pt summary{padding:19px 0;font-size:20px;letter-spacing:-.015em}
+.m .pt summary::before{content:"";flex:none;width:9px;height:9px;border-radius:50%;background:var(--red)}
+.m .pt summary::after,.m details.more>summary::after,.m .cov h3::after{content:"";margin-left:auto;flex:none;width:9px;height:9px;border-right:1.5px solid #fff;border-bottom:1.5px solid #fff;transform:rotate(45deg) translate(-3px,-3px);transition:transform .2s}
+.m .pt[open] summary::after,.m details.more[open]>summary::after,.m .cov .open h3::after{transform:rotate(-135deg) translate(-3px,-3px)}
+.m .pt p{color:var(--muted);font-size:17px;padding:0 0 20px 23px;max-width:34ch}
+.m details.more>summary{min-height:54px;padding:0 18px;border:1px solid var(--line2);border-radius:var(--rb);font-size:16.5px;background:rgba(255,255,255,.04)}
+.m details.more[open]>summary{margin-bottom:18px}
+.m .head{margin-bottom:22px}
+.m .cov{gap:10px}
+.m .cov>div{padding:4px 20px}
+.m .cov h3{margin:0;padding:17px 0;font-size:18.5px}
+.m .cov ul{display:none;padding-bottom:20px}
+.m .cov .open ul{display:grid}
+.m #tjon .device{display:none}
+.m .camp h2{font-size:44px}
+/* hero: þar sem vafrinn styður það keyrir hann stafina sjálfur, í takt við skjáinn */
+.m.sd .hero{view-timeline:--hero block}
+.m.sd .mlogo .lt{animation:mfall cubic-bezier(.5,0,.9,.5) both;animation-timeline:--hero}
+.m.sd .mlogo .lt:nth-child(1){--dx:-16vw;--rot:-34deg;animation-range:contain 0% contain 96%}
+.m.sd .mlogo .lt:nth-child(2){--dx:-3vw;--rot:20deg;animation-range:contain 12% contain 96%}
+.m.sd .mlogo .lt:nth-child(3){--dx:7vw;--rot:-26deg;animation-range:contain 20% contain 96%}
+.m.sd .mlogo .lt:nth-child(4){--dx:18vw;--rot:40deg;animation-range:contain 6% contain 96%}
+.m.sd .mlogo .lt:nth-child(5){--dx:0vw;--rot:0deg;animation-range:contain 32% contain 96%}
+.m.sd .hero-c h1,.m.sd .hero-c .sub,.m.sd .hero-c .cta{animation:mfade linear both;animation-timeline:--hero;animation-range:contain 0% contain 50%}
+@keyframes mfall{0%{transform:none;opacity:1}70%{opacity:1}100%{transform:translate3d(var(--dx),72svh,0) rotate(var(--rot)) scale(.88);opacity:0}}
+@keyframes mfade{to{opacity:0;transform:translate3d(0,-36px,0)}}
+/* annað efni rís einu sinni inn þegar það kemur á skjáinn */
+.m [data-fx]{will-change:auto;transform-style:flat;backface-visibility:visible}
+.m.io [data-fx]{opacity:0;transform:translateY(26px);transition:opacity .55s ease,transform .55s ease}
+.m.io [data-fx].in{opacity:1;transform:none}
+@keyframes mline{to{transform:translateX(-33.333%)}}
+@keyframes mfloat{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-10px) rotate(2deg)}}
+@media (prefers-reduced-motion:reduce){*{transition:none !important;animation:none !important;scroll-behavior:auto !important}.m.io [data-fx]{opacity:1;transform:none}}
+
+#tillaga{position:fixed;left:14px;bottom:14px;z-index:60;font:600 11.5px/1 "Outfit",system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#f6f2f5;background:rgba(20,16,22,.88);border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:9px 13px;pointer-events:none}
+@media (max-width:980px){#tillaga{left:50%;transform:translateX(-50%);bottom:calc(74px + env(safe-area-inset-bottom, 0px));font-size:9.5px;padding:6px 10px;white-space:nowrap;opacity:.9}}
+</style>
+</head>
+<body>
+<div id="tillaga">Tillaga að nýjum vef · ekki opinber síða Viss</div>
+<div id="prog" aria-hidden="true"></div>
+<div id="halo" aria-hidden="true"></div>
+<canvas id="gl" aria-hidden="true"></canvas>
+
+<!-- ============ NAV ============ -->
+<div class="navbar"><div class="wrap">
+  <header class="nav">
+    <a class="logo" href="#" aria-label="Viss, forsíða"><img src="assets/viss-logo-white.svg" alt="Viss"></a>
+    <ul>
+      <li><a href="#verd">Verð</a></li>
+      <li><a href="#munur">Viss eða heimilistrygging</a></li>
+      <li><a href="#tjon">Tjón</a></li>
+      <li><a href="#spurt">Spurt og svarað</a></li>
+    </ul>
+    <div class="act">
+      <a class="lang" href="#">English</a>
+      <a class="btn btn-line btn-sm" href="#tjon">Tilkynna tjón</a>
+      <a class="btn btn-red btn-sm" href="#verd">Reikna verð</a>
+      <button class="burger" aria-label="Valmynd" aria-expanded="false"><span></span></button>
+    </div>
+  </header>
+  <nav class="mobnav" aria-label="Valmynd">
+    <a href="#verd">Verð</a>
+    <a href="#munur">Viss eða heimilistrygging</a>
+    <a href="#tjon">Tjón</a>
+    <a href="#spurt">Spurt og svarað</a>
+    <a href="#">English</a>
+  </nav>
+</div></div>
+
+<!-- ============ HERO ============ -->
+<div class="hero hero-c">
+  <div class="wrap" id="herowrap">
+    <div class="a-rig" id="a-hero"><img src="assets/3d-logo-litkrom.png" alt="Viss"><div class="mlogo" role="img" aria-label="Viss"><img class="lt" src="assets/ms-0.webp" alt="" style="transform-origin:21.24% 67.23%"><img class="lt" src="assets/ms-1.webp" alt="" style="transform-origin:42.96% 67.24%"><img class="lt" src="assets/ms-2.webp" alt="" style="transform-origin:61.23% 67.29%"><img class="lt" src="assets/ms-3.webp" alt="" style="transform-origin:82.73% 67.29%"><img class="lt" src="assets/ms-4.webp" alt="" style="transform-origin:42.78% 27.66%"></div></div>
+    <h1>Vertu 100% <em>viss.</em></h1>
+    <p class="sub">Trygging fyrir síma, spjaldtölvur og snjallúr. Það tekur nokkrar mínútur að tryggja nýja tækið.</p>
+    <div class="cta">
+      <a class="btn btn-red" href="#verd">Reikna verð
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a>
+      <a class="btn btn-line" href="#tjon">Tilkynna tjón</a>
+    </div>
+  </div>
+  <div class="scrollhint">Skrollaðu<i></i></div>
+</div>
+
+<!-- ============ REIKNIVÉL ============ -->
+<section class="calcsec" id="verd">
+  <div class="wrap claims">
+    <div>
+      <div class="head" style="margin-bottom:30px">
+        <p class="eyebrow">Verð</p>
+        <h2>Reiknaðu gjaldið.</h2>
+        <p class="lede">Verðið fer eftir því hvað tækið kostaði. Þú sérð það strax og þarft ekki að gefa neitt upp.</p>
+      </div>
+      <div class="facts" style="margin-top:0">
+        <div><b>Engar</b><span>afskriftir af tækinu</span></div>
+        <div><b>3 ár</b><span>hámarkstími tryggingar</span></div>
+        <div><b>60 dagar</b><span>til að tryggja nýtt tæki</span></div>
+      </div>
+    </div>
+    <div class="device">
+      <div class="a3d" id="a-calc"></div>
+      <div class="phone pphone" id="calc" data-fx="phone">
+        <form class="screen pcalc" onsubmit="return false">
+          <div class="calc-top"><h3>Reiknivél</h3><span class="tag">Sýniverð<span class="ast">*</span></span></div>
+          <div class="tabs" role="tablist" aria-label="Tegund tækis">
+            <button type="button" role="tab" aria-selected="true" data-t="simi">Sími</button>
+            <button type="button" role="tab" aria-selected="false" data-t="spjald">Spjaldtölva</button>
+            <button type="button" role="tab" aria-selected="false" data-t="ur">Snjallúr</button>
+          </div>
+          <div>
+            <label class="price-row" for="p"><span>Hvað kostaði tækið?</span><output id="po">229.990 kr.</output></label>
+            <input id="p" type="range" min="49990" max="349990" step="10000" value="229990">
+          </div>
+          <div class="res">
+            <div><span>Á mánuði</span><b><span id="mo">2.090</span> <small>kr.</small></b></div>
+            <div><span>Sjálfsábyrgð</span><b><span id="sj">19.000</span> <small>kr.</small></b></div>
+          </div>
+          <a class="btn btn-red" href="#">Tryggja þetta tæki</a>
+          <p class="fine" id="term">Gildir í allt að 3 ár. Tækið má vera allt að 60 daga gamalt.</p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SAMSTARF ============ -->
+<div class="partners">
+  <div class="wrap">
+    <div><span>Fæst líka hjá</span><p class="lg"><img src="assets/samstarf/nova.svg" alt="Nova" style="--h:21px"><img src="assets/samstarf/siminn.svg" alt="Síminn" style="--h:24px"><img src="assets/samstarf/syn.svg" alt="Sýn" style="--h:38px" class="mono"></p></div>
+    <div><span>Vátryggjandi</span><p class="lg"><img src="assets/samstarf/sjova.svg" alt="Sjóvá" style="--h:34px"></p></div>
+    <div><span>Viðgerðir</span><p class="lg"><img src="assets/samstarf/taeknivorur.png" alt="Tæknivörur" style="--h:20px"><img src="assets/samstarf/icephone.png" alt="IcePhone" style="--h:30px" class="mono"><img src="assets/samstarf/epli.svg" alt="Epli" style="--h:36px"></p></div>
+  </div>
+</div>
+
+<!-- ============ ÞRJÚ LOFORÐ ============ -->
+<section class="beats">
+  <div class="beat flip"><div class="wrap">
+    <div class="txt" data-fx="right"><small>01</small><h2 data-chars>Engar afskriftir.</h2><p>Við gerum við tækið eða þú færð annað sambærilegt, sama hvað það er orðið gamalt.</p></div>
+    <div class="a3d" id="a-b1"></div>
+  </div></div>
+  <div class="beat"><div class="wrap">
+    <div class="txt" data-fx="left"><small>02</small><h2 data-chars>Lánssími á meðan.</h2><p>Geturðu hugsað þér að vera símalaus í nokkra daga? Ekki við heldur. Þú færð lánssíma á meðan.</p></div>
+    <div class="a3d" id="a-b2"></div>
+  </div></div>
+  <div class="beat flip"><div class="wrap">
+    <div class="txt" data-fx="right"><small>03</small><h2 data-chars>Gildir um allan heim.</h2><p>Hvort sem þú skreppur til Vestmannaeyja eða Dubai. Og ef símanum er stolið úr vasanum er það líka bætt.</p></div>
+    <div class="a3d" id="a-b3"></div>
+  </div></div>
+</section>
+
+<!-- ============ ÞRJÚ LOFORÐ (sími) ============ -->
+<section class="mbeats" aria-label="Svona er Viss öðruvísi">
+  <div class="wrap">
+    <div class="head"><p class="eyebrow">Tryggingin</p><h2>Svona er Viss öðruvísi</h2></div>
+    <div class="mk"><h3>Engar afskriftir</h3><p>Við gerum við tækið eða þú færð annað sambærilegt, sama hvað það er orðið gamalt.</p></div>
+    <div class="mk"><h3>Lánssími á meðan</h3><p>Geturðu hugsað þér að vera símalaus í nokkra daga? Ekki við heldur.</p></div>
+    <div class="mk"><h3>Lægri sjálfsábyrgð</h3><p>11–25 þ.kr.<span class="ast">*</span> eftir því hvað tækið kostaði. Í heimilistryggingu er hún oft 30–40 þ.kr.</p></div>
+    <details class="pt"><summary>Þjófnaður bættur</summary><p>Líka þegar símanum er stolið úr vasanum eða töskunni, ekki bara við innbrot.</p></details>
+    <details class="pt"><summary>Gildir um allan heim</summary><p>Hvort sem þú skreppur til Vestmannaeyja eða Dubai.</p></details>
+    <details class="pt"><summary>Sömu kjör eftir tjón</summary><p>Tjón hækkar ekki verðið hjá þér og kostar þig engan afslátt.</p></details>
+  </div>
+</section>
+
+<!-- ============ HVAÐ KOSTAR ÓHAPPIÐ ============ -->
+<section>
+  <div class="wrap">
+    <div class="head">
+      <div id="a-end" style="width:2px;height:2px"></div>
+      <p class="eyebrow">Trygging sem margborgar sig</p>
+      <h2>Hvað kostar óhappið?</h2>
+      <p class="lede">Að gera við síma er dýrt spaug. Veldu óhapp og sjáðu muninn.</p>
+    </div>
+    <div class="seg" role="group" aria-label="Veldu óhapp">
+      <button type="button" aria-pressed="true" data-s="skjar">Brotinn skjár</button>
+      <button type="button" aria-pressed="false" data-s="bak">Brotin bakhlið</button>
+      <button type="button" aria-pressed="false" data-s="raki">Rakaskemmd</button>
+      <button type="button" aria-pressed="false" data-s="stolid">Þjófnaður</button>
+    </div>
+    <div class="scn" aria-live="polite">
+      <div class="no card" data-fx="left"><div><small>Án tryggingar</small><b id="s-no">61–133 þ.kr.<span class="ast">*</span></b></div><p id="s-nop">Nýr skjár á verkstæði, og reikningurinn lendir á þér.</p></div>
+      <div class="yes card glow" data-fx="right"><div><small>Með Viss</small><b>11–25 þ.kr.<span class="ast">*</span></b></div><p id="s-yesp">Þú borgar bara sjálfsábyrgðina. Við skiptum um skjáinn og þú færð lánssíma á meðan.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BÆTT / EKKI BÆTT ============ -->
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="cov">
+      <div class="card" data-fx="rise"><h3>Tryggingin nær yfir</h3><ul>
+        <li>Brotinn skjár og bak</li>
+        <li>Höggskemmdir<span>Ef tækið er ónýtt færðu annað sambærilegt.</span></li>
+        <li>Rakaskemmdir</li>
+        <li>Þjófnaður<span>Úr vasa eða tösku, við innbrot eða rán. Mundu eftir lögregluskýrslunni.</span></li>
+      </ul></div>
+      <div class="card nope" data-fx="rise" data-d=".12"><h3>Fellur utan tryggingarinnar</h3><ul>
+        <li>Tæki sem týnist, gleymist eða er skilið eftir á almannafæri</li>
+        <li>Skemmdir sem eru unnar viljandi</li>
+        <li>Bilanir í búnaði, þær heyra undir ábyrgð seljanda</li>
+        <li>Tæki sem aðrir en þjónustuaðilar okkar hafa gert við</li>
+      </ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ HEIMILISTRYGGING ============ -->
+<section id="munur" style="padding-top:0">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">Viss eða heimilistrygging</p>
+      <h2>Dugar heimilistryggingin?</h2>
+      <p class="lede">Í heimilistryggingu fellur verðgildi símans hratt. Dragðu sleðann og sjáðu muninn.</p>
+    </div>
+    <details class="more" open><summary>Sjá samanburðinn</summary>
+    <div class="persp" style="justify-items:stretch">
+      <div class="dep card" data-fx="rise">
+        <div>
+          <label class="dep-q" for="age"><span>Hvað er síminn gamall þegar óhappið verður?</span><output id="age-o">12 mánaða</output></label>
+          <input id="age" type="range" min="0" max="36" step="1" value="12">
+          <div class="dep-scale"><span>Nýr</span><span>1 árs</span><span>2 ára</span><span>3 ára</span></div>
+        </div>
+        <div class="dep-out">
+          <div class="h">
+            <small>Heimilistrygging greiðir</small>
+            <b id="h-pay">75.000 kr.</b>
+            <p id="h-note">Verðmatið mínus 30.000 kr. sjálfsábyrgð.</p>
+            <div class="meter"><div><span>Verðmat símans</span><b id="h-val">105.000 kr. (50%)</b></div><i id="h-bar" style="--w:50%"></i></div>
+          </div>
+          <div class="v">
+            <small>Viss</small>
+            <b>Sambærilegt tæki</b>
+            <p>Við gerum við símann eða skiptum honum út. Þú borgar 11–25 þ.kr.<span class="ast">*</span> í sjálfsábyrgð, sama hvað hann er gamall.</p>
+          </div>
+        </div>
+        <p class="note"><span class="ast">*</span> Dæmi: sími sem kostaði 210.000 kr. nýr. Miðað er við 25% afskriftir á sex mánaða fresti og 30.000 kr. sjálfsábyrgð, eins og lýst er á viss.is.</p>
+      </div>
+    </div>
+    <div class="cmp card">
+      <div class="row hd"><div></div><div><img src="assets/viss-logo-white.svg" alt="Viss"></div><div>Heimilistrygging</div></div>
+      <div class="row"><div>Sjálfsábyrgð</div><div><i>Viss</i>11–25 þ.kr.<span class="ast">*</span></div><div><i>Heimilistrygging</i>Oft 30–40 þ.kr.</div></div>
+      <div class="row"><div>Stolið úr vasa eða tösku</div><div><i>Viss</i>Bætt</div><div><i>Heimilistrygging</i>Aðeins við innbrot, ofbeldi eða hótun</div></div>
+      <div class="row"><div>Lánssími</div><div><i>Viss</i>Alltaf, á meðan gert er við</div><div><i>Heimilistrygging</i>Ekki víst</div></div>
+      <div class="row"><div>Eftir tjón</div><div><i>Viss</i>Sömu kjör og áður</div><div><i>Heimilistrygging</i>Þú getur misst tjónleysisafslátt eða endurgreiðslu</div></div>
+    </div>
+    </details>
+  </div>
+</section>
+
+<!-- ============ TJÓN ============ -->
+<section id="tjon">
+  <div class="wrap claims">
+    <div>
+      <div class="head" style="margin-bottom:28px">
+        <p class="eyebrow">Tjónaferlið</p>
+        <h2>Fjögur skref frá óhappi að tæki í lagi.</h2>
+      </div>
+      <ol class="steps">
+        <li><div><h3>Tilkynna</h3><p>Þú tilkynnir tjónið á viss.is. Það tekur nokkrar mínútur.</p></div></li>
+        <li><div><h3>Tjónamat</h3><p>Þjónustuaðili á okkar vegum metur tjónið.</p></div></li>
+        <li><div><h3>Viðgerð</h3><p>Gert er við tækið eða því skipt út fyrir sambærilegt. Þú færð lánssíma á meðan.</p></div></li>
+        <li><div><h3>Sækja og borga</h3><p>Þú sækir tækið og borgar sjálfsábyrgðina.</p></div></li>
+      </ol>
+      <a class="btn btn-white" href="#">Tilkynna tjón</a>
+      <p class="svc">Þjónustuaðilar: Tæknivörur, Icephone og Epli.</p>
+    </div>
+    <div class="device">
+      <div class="phone" data-fx="phone">
+        <div class="screen">
+          <div class="trk-top"><span>Tjónið þitt</span><span class="tag">Sýnidæmi</span></div>
+          <div class="trk-card"><b>Brotinn skjár</b><span>Tilkynnt á mánudegi</span></div>
+          <ol class="trk">
+            <li><div>Tilkynnt<span>Mánudagur kl. 09:12</span></div></li>
+            <li><div>Tjónamat<span>Þjónustuaðili hefur metið tjónið</span></div></li>
+            <li class="now"><div>Í viðgerð<span>Við látum þig vita þegar tækið er tilbúið</span></div></li>
+            <li class="todo"><div>Sækja og borga<span>Sjálfsábyrgð greidd við afhendingu</span></div></li>
+          </ol>
+          <div class="loan"><span>Lánssími</span><span>Í notkun</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LÍNA ============ -->
+<div class="line" aria-hidden="true"><div id="line">Ertu viss<em>?</em> Vertu viss<em>.</em> Ertu viss<em>?</em> Vertu viss<em>.</em> Ertu viss<em>?</em> Vertu viss<em>.</em></div></div>
+
+<!-- ============ HERFERÐ ============ -->
+<section class="camp">
+  <div class="wrap">
+    <div class="head c" style="margin-bottom:0">
+      <p class="eyebrow">Herferð</p>
+      <h2>Ertu viss<em>?</em></h2>
+      <p class="lede">Sástu okkur á skjánum? Skannaðu kóðann og tryggðu símann á nokkrum mínútum.</p>
+      <div class="cta" style="margin-top:14px"><a class="btn btn-red" href="#">Skoða herferðina</a></div>
+    </div>
+    <div class="stagewrap"><div class="tv" data-fx="screen"><img src="assets/pasuskjar-a.jpg" alt="Pásuskjár Viss: Taktu pásu. Ekki sénsinn."></div></div>
+  </div>
+</section>
+
+<!-- ============ SPURT OG SVARAÐ ============ -->
+<section class="faq" id="spurt" style="padding-top:0">
+  <div class="wrap faq-grid">
+    <div class="head" style="margin:0">
+      <p class="eyebrow">Spurt og svarað</p>
+      <h2>Algengar spurningar</h2>
+      <p class="lede">Finnurðu ekki svarið? Sendu okkur línu.</p>
+    </div>
+    <div>
+      <details open><summary>Ég var að kaupa nýtt snjalltæki. Hvernig tryggi ég það?</summary><p>Þú skráir tækið í tryggingu hér á viss.is eða kaupir trygginguna hjá söluaðilum eins og Nova, Símanum eða Sýn. Tækið má vera allt að 60 daga gamalt og þarf að vera ótjónað. Sölunótan staðfestir kaupdaginn.</p></details>
+      <details><summary>Hvað bætir tryggingin?</summary><p>Brotinn skjá og bak, höggskemmdir og rakaskemmdir. Hún gildir líka ef tækinu er stolið, og hvar sem er í heiminum.</p></details>
+      <details><summary>Þarf ég snjalltækjatryggingu ef ég er með heimilistryggingu?</summary><p>Hjá Viss eru engin afföll af tækinu. Þú borgar bara sjálfsábyrgðina, sem er lægri en í heimilistryggingu, og færð tækið lagað eða annað sambærilegt, sama hvað það er gamalt.</p></details>
+      <details><summary>Get ég borgað árlega?</summary><p>Þú getur borgað fyrsta árið í einni greiðslu. Annað og þriðja árið er alltaf borgað mánaðarlega.</p></details>
+      <details><summary>Er einhver aukakostnaður?</summary><p>Nei, ekki ef greiðslukort er skráð fyrir tryggingunni. Ef við sendum kröfu í heimabanka bætist 450 kr. seðilgjald við.</p></details>
+      <details><summary>Hversu lengi gildir tryggingin?</summary><p>Í allt að þrjú ár fyrir síma og spjaldtölvur og í tólf mánuði fyrir snjallúr.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LOKAKALL ============ -->
+<section class="final" id="final">
+  <div class="wrap">
+    <h2 data-chars>Það er gott að vera Viss.</h2>
+    <p>Það tekur nokkrar mínútur að tryggja nýja tækið.</p>
+    <a class="btn btn-red" href="#verd">Reikna verð</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div><img src="assets/viss-logo-tagline-white.svg" alt="Viss snjalltækjatryggingar"></div>
+      <div><h4>Trygging</h4><ul><li><a href="#">Trygging og verð</a></li><li><a href="#">Svona virkar þetta</a></li><li><a href="#">Viss eða heimilistrygging</a></li><li><a href="#">Um Viss</a></li></ul></div>
+      <div><h4>Aðstoð</h4><ul><li><a href="#">Tilkynna tjón</a></li><li><a href="#">Spurt og svarað</a></li><li><a href="#">Greiðslur</a></li><li><a href="#">Ábendingar</a></li></ul></div>
+      <div><h4>Skilmálar</h4><ul><li><a href="#">Tryggingaskilmálar</a></li><li><a href="#">Persónuvernd</a></li><li><a href="#">English</a></li><li><a href="#">Facebook · Instagram</a></li><li><a href="gatt.html">Gátt (vinnusvæði)</a></li></ul></div>
+    </div>
+    <div class="legal"><span>Endurgjald ehf. · kt. 640725-0950 · Eigandi Viss tækjatrygginga</span><span>Vátryggjandi: Sjóvá-Almennar tryggingar hf.</span></div>
+    <p class="draft"><span class="ast">*</span> Mockup, drög 6. Tölur merktar með stjörnu eru teknar af viss.is 1. desember 2026 og eru óstaðfestar. Verð í reiknivél er sýniverð.</p>
+  </div>
+</footer>
+
+<div class="sticky">
+  <a class="btn btn-line" href="#tjon">Tilkynna tjón</a>
+  <a class="btn btn-red" href="#verd">Reikna verð</a>
+</div>
+
+<!-- ============ Virkni + skroll-hreyfingar (DOM) ============ -->
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id)};
+  var kr=function(n){return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,'.')};
+  var REDUCED=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* Létt útgáfa fyrir síma og spjaldtölvur: minni 3D-upplausn, engin glerblörun, hófstilltari hreyfingar */
+  var LITE=matchMedia('(max-width: 980px), (pointer: coarse)').matches;window.__LITE=LITE;document.documentElement.classList.toggle('lite',LITE);
+  var NARROW=matchMedia('(max-width: 980px)').matches;window.__NARROW=NARROW;document.documentElement.classList.toggle('m',NARROW);
+
+  /* Reiknivél. SÝNIVERÐ: staðgengilsformúla þar til Viss afhendir verðskrá. */
+  var p=$('p'),type='simi',rate={simi:.0091,spjald:.0078,ur:.0105};
+  function upd(){
+    var v=+p.value,t=(v-49990)/(349990-49990);
+    $('po').textContent=kr(v)+' kr.';
+    $('mo').textContent=kr(Math.round(v*rate[type]/10)*10);
+    $('sj').textContent=kr(Math.round((11000+t*14000)/1000)*1000);
+    $('term').textContent=(type==='ur'?'Gildir í 12 mánuði.':'Gildir í allt að 3 ár.')+' Tækið má vera allt að 60 daga gamalt.';
+  }
+  p.addEventListener('input',upd);
+  document.querySelectorAll('.tabs button').forEach(function(b){b.addEventListener('click',function(){
+    document.querySelectorAll('.tabs button').forEach(function(x){x.setAttribute('aria-selected',x===b)});
+    type=b.dataset.t;upd();
+  })});
+  upd();
+
+  /* Óhapp */
+  var A='<span class="ast">*</span>';
+  var S={
+    skjar:{no:'61–133 þ.kr.'+A,nop:'Nýr skjár á verkstæði, og reikningurinn lendir á þér.',yes:'Þú borgar bara sjálfsábyrgðina. Við skiptum um skjáinn og þú færð lánssíma á meðan.'},
+    bak:{no:'88–161 þ.kr.'+A,nop:'Ný bakhlið á verkstæði, og reikningurinn lendir á þér.',yes:'Þú borgar bara sjálfsábyrgðina. Við skiptum um bakhliðina og þú færð lánssíma á meðan.'},
+    raki:{no:'Fullt verð',nop:'Viðgerð eða nýtt tæki, og reikningurinn lendir á þér.',yes:'Við gerum við tækið. Ef það er ekki hægt færðu sambærilegt tæki.'},
+    stolid:{no:'Fullt verð',nop:'Þú kaupir nýtt tæki. Heimilistrygging bætir aðeins þjófnað við innbrot, ofbeldi eða hótun.',yes:'Þú færð sambærilegt tæki. Mundu bara að tilkynna þjófnaðinn til lögreglu innan 7 daga.'}
+  };
+  document.querySelectorAll('.seg button').forEach(function(b){b.addEventListener('click',function(){
+    document.querySelectorAll('.seg button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});
+    var d=S[b.dataset.s];
+    $('s-no').innerHTML=d.no;$('s-nop').textContent=d.nop;$('s-yesp').textContent=d.yes;
+  })});
+
+  /* Afskriftir heimilistryggingar: dæmi af viss.is */
+  var age=$('age'),P=210000,SA=30000;
+  function dep(){
+    var m=+age.value,pct=Math.max(0,1-.25*Math.floor(m/6)),val=P*pct,pay=Math.max(0,val-SA);
+    $('age-o').textContent=m===0?'Nýr':(m===1?'1 mánaðar':m+' mánaða');
+    $('h-pay').textContent=kr(pay)+' kr.';
+    $('h-val').textContent=kr(val)+' kr. ('+Math.round(pct*100)+'%)';
+    $('h-bar').style.setProperty('--w',(pct*100)+'%');
+    $('h-note').textContent=pct===0?'Síminn er afskrifaður að fullu.':'Verðmatið mínus 30.000 kr. sjálfsábyrgð.';
+  }
+  age.addEventListener('input',dep);dep();
+
+  /* Ef 3D hleðst ekki (ekkert net eða WebGL) sést kyrrmynd af logoinu í staðinn */
+  setTimeout(function(){var h=document.documentElement;if(!h.classList.contains('has3d'))h.classList.add('no3d')},3500);
+
+  /* Valmynd */
+  var nb=document.querySelector('.navbar'),bg=document.querySelector('.burger'),mn=document.querySelector('.mobnav');
+  bg.addEventListener('click',function(){var o=mn.classList.toggle('open');nb.classList.toggle('open',o);bg.setAttribute('aria-expanded',o)});
+  mn.addEventListener('click',function(e){if(e.target.tagName==='A'){mn.classList.remove('open');nb.classList.remove('open');bg.setAttribute('aria-expanded',false)}});
+
+  /* ---- Skroll-hreyfingar í 3D á DOM-einingum ---- */
+  var fx=[].slice.call(document.querySelectorAll('[data-fx]')),line=$('line'),prog=$('prog'),hw=$('herowrap'),docH=1;
+  var chs=NARROW?[]:[].slice.call(document.querySelectorAll('[data-chars]'));
+  chs.forEach(function(el){
+    var words=el.textContent.split(' ');el.setAttribute('aria-label',el.textContent);el.textContent='';el._ch=[];
+    words.forEach(function(w,wi){var ws=document.createElement('span');ws.className='w';ws.setAttribute('aria-hidden','true');
+      w.split('').forEach(function(c){var sp=document.createElement('span');sp.className='ch';sp.textContent=c;ws.appendChild(sp);el._ch.push(sp)});
+      el.appendChild(ws);if(wi<words.length-1)el.appendChild(document.createTextNode(' '))});
+  });
+  document.addEventListener('pointermove',function(e){
+    var c=e.target.closest&&e.target.closest('.card');if(!c)return;var r=c.getBoundingClientRect();
+    c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px');
+  },{passive:true});
+  function pageTop(el){var y=0;while(el){y+=el.offsetTop;el=el.offsetParent}return y}
+  function measure(){fx.forEach(function(el){el._t=pageTop(el);el._h=el.offsetHeight;el._d=parseFloat(el.dataset.d||0);el._beat=!!el.closest('.beat')});chs.forEach(function(el){el._t=pageTop(el)});line._t=pageTop(line);docH=Math.max(1,document.documentElement.scrollHeight-innerHeight)}
+  var cl=function(v){return v<0?0:v>1?1:v},ease=function(t){return 1-Math.pow(1-t,3)};
+  function frame(){
+    var y=scrollY,vh=innerHeight;
+    nb.classList.toggle('on',y>24);
+    prog.style.transform='scaleX('+cl(y/docH)+')';
+    if(!REDUCED&&!NARROW){var he=cl(y/(vh*.5));hw.style.opacity=1-he;hw.style.transform='perspective(1200px) translate3d(0,'+(-50*he)+'px,'+(-320*he)+'px) rotateX('+(16*he)+'deg)'}
+    if(!REDUCED&&!NARROW){
+      for(var c=0;c<chs.length;c++){
+        var h=chs[c],n=h._ch.length,pp=cl((y+vh*.92-h._t)/(vh*.6));
+        if(h._p===pp)continue;h._p=pp;
+        for(var q=0;q<n;q++){var ee=ease(cl((pp-(q/n)*.55)/.45)),rr=1-ee,st=h._ch[q].style;
+          st.transform='rotateX('+(-88*rr)+'deg) translate3d(0,'+(.3*rr)+'em,0)';st.opacity=ee}
+      }
+    }
+    if(!REDUCED&&!NARROW){
+      for(var i=0;i<fx.length;i++){
+        var el=fx[i],k=el.dataset.fx,raw=(y+vh-el._t)/(vh*.62)-el._d,e=ease(cl(raw)),r=1-e,tf;
+        if(LITE){
+          if(k==='screen'){e=ease(cl((y+vh-el._t)/(vh*.8)));r=1-e;tf='rotateX('+(30*r)+'deg) scale('+(.9+.1*e)+')'}
+          else if(k==='phone'){var cc=((y+vh*.5)-(el._t+el._h*.5))/vh;cc=cc<-1?-1:cc>1?1:cc;tf='perspective(1200px) rotateY('+(-9*cc)+'deg) rotateX('+(3*cc)+'deg)';e=1}
+          else tf='translate3d(0,'+(44*r)+'px,0) rotateX('+(12*r)+'deg) scale('+(.96+.04*e)+')';
+        }
+        else if(k==='left')tf='perspective(1400px) translate3d('+(-90*r)+'px,0,0) rotateY('+(34*r)+'deg)';
+        else if(k==='right')tf='perspective(1400px) translate3d('+(90*r)+'px,0,0) rotateY('+(-34*r)+'deg)';
+        else if(k==='screen'){e=ease(cl((y+vh-el._t)/(vh*.95)));r=1-e;tf='rotateX('+(52*r)+'deg) scale('+(.78+.22*e)+')'}
+        else if(k==='phone'){var c=((y+vh*.5)-(el._t+el._h*.5))/vh;c=c<-1?-1:c>1?1:c;tf='rotateY('+(-38*c-6)+'deg) rotateX('+(10*c+4)+'deg) translate3d(0,'+(-30*c)+'px,0)';e=1}
+        else tf='translate3d(0,'+(80*r)+'px,0) rotateX('+(26*r)+'deg) scale('+(.93+.07*e)+')';
+        if(el._tilt&&(k==='phone'||r<.02))tf+=el._tilt;
+        el.style.transform=tf;
+        var op=k==='screen'?(.35+.65*e):cl(raw*1.5);
+        /* sími: textinn í loforðunum birtist neðan við hringinn og dofnar áður en hann nær upp að honum */
+        if(NARROW&&el._beat){var vt=el._t-y;op=Math.min(cl((vh*.94-vt)/(vh*.2)),cl((vt-vh*.32)/(vh*.08)))}
+        if(k!=='phone')el.style.opacity=op;
+      }
+      line.style.transform='translate3d('+(-(y+vh-line._t)*.42)+'px,0,0)';
+    }
+    requestAnimationFrame(frame);
+  }
+  addEventListener('resize',measure);addEventListener('load',measure);measure();requestAnimationFrame(frame);
+
+  /* ---- Sími: stafirnir í logoinu detta í sundur þegar skrollað er (fimm litlar myndir, aðeins transform og opacity) ---- */
+  if(NARROW){
+    var mq=function(q){return document.querySelector(q)},heroEl=mq('.hero'),lts=[].slice.call(document.querySelectorAll('.mlogo .lt'));
+    var htx=[mq('.hero-c h1'),mq('.hero-c .sub'),mq('.hero-c .cta')],queued=false,heroH=1,lastK='';
+    /* [töf, hliðrun (vw), snúningur (°)]: v, ı, s, s og hringurinn síðastur */
+    var FALL=[[0,-16,-34],[.12,-3,20],[.2,7,-26],[.06,18,40],[.32,0,0]];
+    var drive=function(){
+      queued=false;var y=scrollY,vh=innerHeight;if(y>heroH+60)return;
+      var hp=cl(y/Math.max(1,heroH-vh)),k=hp.toFixed(3);if(k===lastK)return;lastK=k;
+      for(var i=0;i<lts.length;i++){var f=FALL[i],t=cl((hp-f[0])/(.96-f[0])),g=t*t,st=lts[i].style;
+        st.transform='translate3d('+(f[1]*g).toFixed(2)+'vw,'+(72*g).toFixed(2)+'vh,0) rotate('+(f[2]*g).toFixed(2)+'deg) scale('+(1-.12*g).toFixed(3)+')';
+        st.opacity=(1-cl((t-.7)/.3)).toFixed(3)}
+      var to=1-cl(hp/.5);for(var j=0;j<htx.length;j++){htx[j].style.opacity=to.toFixed(3);htx[j].style.transform='translate3d(0,'+(-36*(1-to)).toFixed(1)+'px,0)'}
+    };
+    var mMeasure=function(){heroH=heroEl.offsetHeight;lastK='';drive()};
+    /* Ef vafrinn kann skroll-tengdar CSS-hreyfingar keyrir hann stafina sjálfur (mjúkt á 120 Hz skjám); annars gerir þetta litla forrit það */
+    var SD=false;try{SD=!REDUCED&&!!(window.CSS&&CSS.supports('animation-timeline: view()'))}catch(e){}
+    if(SD)document.documentElement.classList.add('sd');
+    else{addEventListener('scroll',function(){if(!queued){queued=true;requestAnimationFrame(drive)}},{passive:true});
+      addEventListener('resize',mMeasure);addEventListener('load',mMeasure);mMeasure()}
+    /* rólegri forsíða: langt efni er lokað þar til ýtt er á það */
+    [].slice.call(document.querySelectorAll('details.more,.faq details')).forEach(function(d){d.removeAttribute('open')});
+    [].slice.call(document.querySelectorAll('.cov>div')).forEach(function(c){var h=c.querySelector('h3');h.setAttribute('role','button');h.setAttribute('tabindex','0');h.setAttribute('aria-expanded','false');
+      var tg=function(){var o=c.classList.toggle('open');h.setAttribute('aria-expanded',o)};h.addEventListener('click',tg);h.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();tg()}})});
+    /* annað efni: rís inn einu sinni */
+    if('IntersectionObserver' in window&&!REDUCED){
+      document.documentElement.classList.add('io');
+      var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px',threshold:.08});
+      [].slice.call(document.querySelectorAll('[data-fx]')).forEach(function(el){io.observe(el)});
+    }
+  }
+
+  /* ---- Hraðamælir (aðeins á localhost og heimaneti): síðan sendir þjóninum hve mjúkt skrollið var, svo hægt sé að mæla á alvöru síma ---- */
+  if(/^(localhost|127\.|192\.168\.|10\.)/.test(location.hostname)&&/[?&]perf=1/.test(location.search)){
+    var beacon=function(o){var u='/__perf?';for(var kx in o)u+=kx+'='+encodeURIComponent(o[kx])+'&';new Image().src=u+'t='+Date.now()};
+    var sup=function(x){try{return window.CSS&&CSS.supports(x)?1:0}catch(e){return 0}};
+    beacon({e:'load',ua:navigator.userAgent,dpr:devicePixelRatio,w:innerWidth,h:innerHeight,narrow:NARROW?1:0,st:sup('animation-timeline: view()'),svh:sup('height: 100svh'),clip:sup('overflow-x: clip')});
+    var ds=[],lastT=0,lastS=0,running=false,y0=0;
+    var flush=function(){if(ds.length<20){ds=[];return}var a=ds.slice().sort(function(x,z){return x-z}),n=a.length,sum=0,slow=0;for(var ii=0;ii<n;ii++){sum+=a[ii];if(a[ii]>25)slow++}
+      beacon({e:'scroll',n:n,fps:(1000*n/sum).toFixed(1),med:a[n>>1].toFixed(1),p95:a[Math.floor(n*.95)].toFixed(1),max:a[n-1].toFixed(0),slow:slow,y0:Math.round(y0),y1:Math.round(scrollY)});ds=[];y0=scrollY};
+    var pf=function(ts){if(lastT)ds.push(ts-lastT);lastT=ts;if(performance.now()-lastS>250){running=false;lastT=0;flush();return}if(ds.length>=150)flush();requestAnimationFrame(pf)};
+    addEventListener('scroll',function(){lastS=performance.now();if(!running){running=true;y0=scrollY;requestAnimationFrame(pf)}},{passive:true});
+  }
+
+  /* Reiknivélin hallast eftir músinni */
+  var calc=$('calc');
+  if(!REDUCED&&matchMedia('(hover:hover)').matches){
+    calc.parentElement.addEventListener('mousemove',function(e){
+      var w=calc.offsetWidth,h=calc.offsetHeight,r=calc.parentElement.getBoundingClientRect();
+      var dx=(e.clientX-(r.left+r.width/2))/w,dy=(e.clientY-(r.top+h/2))/h;
+      dx=dx<-1?-1:dx>1?1:dx;dy=dy<-1?-1:dy>1?1:dy;
+      calc._tilt=' rotateY('+(dx*8)+'deg) rotateX('+(-dy*8)+'deg)';
+    });
+    calc.parentElement.addEventListener('mouseleave',function(){calc._tilt=''});
+  }
+})();
+</script>
+
+<!-- ============ Lifandi 3D: Viss-punkturinn og logoið ============ -->
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+}}
+</script>
+<script type="module">
+// Á síma er 3D-ið forrenderað (sjá CSS), svo three.js er ekki einu sinni sótt þar.
+if (!window.__NARROW){
+const THREE = await import('three');
+const { SVGLoader } = await import('three/addons/loaders/SVGLoader.js');
+
+const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches, LITE = !!window.__LITE, NARROW = !!window.__NARROW;
+const SKIP_INTRO = true;   // logoið er bara þarna þegar síðan opnast; hreyfingin byrjar þegar skrollað er
+const BRAND = { orange:'#F36C34', red:'#F22E45', plum:'#7C1A52', aqua:'#ABEEF8' };
+const svgText = await fetch('assets/viss-logo-white.svg').then(r => r.ok ? r.text() : Promise.reject(new Error('logo')));
+
+const canvas = document.getElementById('gl'), halo = document.getElementById('halo');
+const lvhProbe = document.createElement('div'); lvhProbe.id = 'lvh'; document.body.appendChild(lvhProbe);
+const renderer = new THREE.WebGLRenderer({ canvas, antialias:true, alpha:true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, LITE ? 1.5 : 2));
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMappingExposure = 1.18;
+renderer.setClearColor(0x000000, 0);
+const scene = new THREE.Scene();
+const FOV = 26, DIST = 3000, TAN = Math.tan(THREE.MathUtils.degToRad(FOV / 2));
+const camera = new THREE.PerspectiveCamera(FOV, 1, 10, 30000);
+camera.position.set(0, 0, DIST);
+
+// Sama „brand“-stúdíó og í viss-3d.html: mjúkir ljósakassar sem speglast í króminu
+function makeEnv(){
+  const pmrem = new THREE.PMREMGenerator(renderer), s = new THREE.Scene();
+  const geo = new THREE.SphereGeometry(60, 48, 24), pos = geo.attributes.position, cols = [];
+  const T = new THREE.Color('#f4d6e0'), H = new THREE.Color('#b0607e'), B = new THREE.Color('#24101a'), c = new THREE.Color();
+  for (let i = 0; i < pos.count; i++){ const y = pos.getY(i) / 60;
+    if (y >= 0) c.copy(H).lerp(T, Math.pow(y, 0.6)); else c.copy(H).lerp(B, Math.min(1, -y * 3.5)); cols.push(c.r, c.g, c.b); }
+  geo.setAttribute('color', new THREE.Float32BufferAttribute(cols, 3));
+  s.add(new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ vertexColors:true, side:THREE.BackSide })));
+  for (const [w,h,x,y,z,col,k] of [
+    [50,12, 0,40,6, '#ffffff',3.2], [10,40, -38,6,16, BRAND.orange,3.6], [10,40, 38,6,10, BRAND.plum,4.2],
+    [46,26, -6,14,44, '#ffffff',1.3], [24,14, 20,-2,40, BRAND.red,2.6], [60,8, 0,0,-42, BRAND.aqua,1.8] ]){
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(w,h), new THREE.MeshBasicMaterial({ color:new THREE.Color(col).multiplyScalar(k), side:THREE.DoubleSide }));
+    m.position.set(x,y,z); m.lookAt(0,0,0); s.add(m);
+  }
+  return pmrem.fromScene(s, 0.03).texture;
+}
+scene.environment = makeEnv();
+const key = new THREE.DirectionalLight(0xffffff, 1.2); key.position.set(-700, 2400, 1100); scene.add(key);
+
+const chrome = new THREE.MeshPhysicalMaterial({ color:0xffffff, metalness:1, roughness:0.06 });
+const dark = [ new THREE.MeshPhysicalMaterial({ color:0x14050d, metalness:0.1, roughness:0.7, envMapIntensity:0.35, side:THREE.DoubleSide }),
+               new THREE.MeshPhysicalMaterial({ color:0x5a1f40, metalness:0.35, roughness:0.4, envMapIntensity:1.0, side:THREE.DoubleSide }) ];
+
+// Hver stafur er sér hlutur með miðju í eigin miðpunkti, svo hann geti snúist og flogið sjálfur
+const DEPTH = 120;
+function buildPiece(shapes){
+  const g = new THREE.Group();
+  const opts = { depth:DEPTH, bevelEnabled:true, bevelThickness:DEPTH*0.16, bevelSize:DEPTH*0.1, bevelSegments: LITE ? 4 : 8, curveSegments: LITE ? 24 : 56 };
+  for (const s of shapes){
+    g.add(new THREE.Mesh(new THREE.ExtrudeGeometry(s, opts), chrome));
+    for (const h of s.holes){
+      const pts = h.getPoints(16), cx = pts.reduce((a,p)=>a+p.x,0)/pts.length, cy = pts.reduce((a,p)=>a+p.y,0)/pts.length, k = 0.992;
+      const inner = new THREE.Shape(pts.map(p => new THREE.Vector2(cx + (p.x-cx)*k, cy + (p.y-cy)*k)));
+      const liner = new THREE.Mesh(new THREE.ExtrudeGeometry(inner, { depth: DEPTH + opts.bevelThickness*0.5, bevelEnabled:false }), dark);
+      liner.position.z = -opts.bevelThickness; g.add(liner);
+    }
+  }
+  g.scale.set(1,-1,1);
+  const holder = new THREE.Group(); holder.add(g);
+  const box = new THREE.Box3().setFromObject(holder), c = box.getCenter(new THREE.Vector3());
+  g.position.sub(c);
+  holder.userData = { c, size: box.getSize(new THREE.Vector3()), min: box.min.clone(), max: box.max.clone() };
+  return holder;
+}
+const rig = new THREE.Group(); scene.add(rig);
+const pieces = []; let dotShapes = null;
+for (const path of new SVGLoader().parse(svgText).paths){
+  const shapes = SVGLoader.createShapes(path); if (!shapes.length) continue;
+  const p = buildPiece(shapes); p.userData.isDot = shapes.some(s => s.holes.length > 0);
+  if (p.userData.isDot) dotShapes = shapes;
+  pieces.push(p); rig.add(p);
+}
+const all = new THREE.Box3(); for (const p of pieces){ all.expandByPoint(p.userData.min); all.expandByPoint(p.userData.max); }
+const LC = all.getCenter(new THREE.Vector3()); rig.userData.w = all.getSize(new THREE.Vector3()).x;
+for (const p of pieces){ p.userData.home = p.userData.c.clone().sub(LC); p.position.copy(p.userData.home); }
+const rigDot = pieces.find(p => p.userData.isDot);
+const FLY = [ // hvert stafirnir fljúga (í logo-einingum) og hvernig þeir snúast
+  { d:[-1100, 420, 2000], r:[1.3,-1.9, .9] },
+  { d:[ -260,-1000, 1500], r:[-1.6, .7,-1.1] },
+  { d:[  620, 820, 2150], r:[1.0, 2.0, .6] },
+  { d:[ 1500,-260, 1700], r:[-.9, 2.4,-1.3] },
+];
+const LET = pieces.filter(p => !p.userData.isDot).sort((a,b) => a.userData.home.x - b.userData.home.x)
+  .map((p,i) => ({ p, home:p.userData.home, dir:new THREE.Vector3(...FLY[i % FLY.length].d), rot:FLY[i % FLY.length].r }));
+const dot = buildPiece(dotShapes); scene.add(dot); const dotW = dot.userData.size.x;
+
+// Lifandi halftone-rými: punktanet í þremur dýptum sem færast mishratt á skrolli
+const SP = LITE ? 225 : 150, FH = 9000, field = new THREE.Group(); scene.add(field);
+{
+  const cv = document.createElement('canvas'); cv.width = cv.height = 64; const g = cv.getContext('2d');
+  g.fillStyle = '#fff'; g.beginPath(); g.arc(32, 32, 26, 0, Math.PI * 2); g.fill();
+  const tex = new THREE.CanvasTexture(cv);
+  const cPlum = new THREE.Color('#6a1a8a'), cMag = new THREE.Color('#c0207a'), cRed = new THREE.Color(BRAND.red), c = new THREE.Color();
+  const sm = (a,b,x) => { x = Math.min(1, Math.max(0, (x-a)/(b-a))); return x*x*(3-2*x); };
+  for (const [z, size, gain] of (LITE ? [[-2600, 60, .85]] : [[-900, 50, .8], [-3000, 62, .7], [-5600, 84, .62]])){
+    const W = Math.ceil(2.3 * (DIST - z) * TAN * 2.2 / SP) * SP, pos = [], col = [];
+    for (let x = -W/2; x <= W/2; x += SP) for (let y = -FH/2; y < FH/2; y += SP){
+      const u = x / W + .5, v = y / FH + .5;
+      const m = sm(.18, .95, u * .8 + .22 * Math.sin(v * 13 + z) + .18 * Math.sin(u * 9 - v * 21)) * gain;
+      if (m < .04) continue;
+      c.copy(cPlum).lerp(cMag, sm(.2,.6,u)).lerp(cRed, sm(.55,1,u + .25*Math.sin(v*17))).multiplyScalar(m);
+      pos.push(x, y, z); col.push(c.r, c.g, c.b);
+    }
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); geo.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
+    const mat = new THREE.PointsMaterial({ size, map:tex, vertexColors:true, transparent:true, depthWrite:false, depthTest:false, blending:THREE.AdditiveBlending, sizeAttenuation:true });
+    for (const off of [0, -FH]){ const pts = new THREE.Points(geo, mat); pts.position.y = off; pts.frustumCulled = false; pts.renderOrder = -1; field.add(pts); }
+  }
+}
+
+// --- akkeri í síðunni ---
+const STOPS = [
+  { id:'a-hero', ry:-20, rx:4,  k:1 },
+  { id:'a-calc', ry:-32,  rx:8, k:1 },
+  { id:'a-b1',   ry:328,  rx:8, k:.9 },
+  { id:'a-b2',   ry:688,  rx:8, k:.9 },
+  { id:'a-b3',   ry:1048, rx:8, k:.9 },
+  { id:'a-end',  ry:1588, rx:0, k:0 },
+].map(s => ({ ...s, el: document.getElementById(s.id) }));
+const pageTop = el => { let y = 0; while (el){ y += el.offsetTop; el = el.offsetParent; } return y; };
+const pageLeft = el => { let x = 0; while (el){ x += el.offsetLeft; el = el.offsetParent; } return x; };
+let vw = 1, vh = 1, upp = 1, NK = { t:[0,0,0], exit:0 };
+function measure(){
+  // Hæðin er „stærsti“ gluggi (lvh), svo ekkert hoppar þegar veffangastikan í síma birtist eða hverfur
+  const nw = innerWidth, nh = lvhProbe.offsetHeight || innerHeight;
+  if (nw !== vw || nh !== vh){ vw = nw; vh = nh; renderer.setSize(vw, vh, false); camera.aspect = vw / vh; camera.updateProjectionMatrix(); }
+  upp = 2 * DIST * TAN / vh;                      // heimseiningar á hvern pixla við z=0
+  for (const s of STOPS){
+    const w = s.el.offsetWidth, h = s.el.offsetHeight;
+    s.cx = pageLeft(s.el) + w / 2; s.cy = pageTop(s.el) + h / 2; s.w = w * s.k;
+    s.at = Math.max(0, s.cy - vh / 2);            // skrollstaða þar sem akkerið er í miðjum glugga
+  }
+  STOPS[0].at = 0;
+  if (NARROW){   // sími: lykilstöður út frá textum loforðanna (hringurinn er festur við skjáinn á meðan)
+    const T = [...document.querySelectorAll('.beat .txt')].map(pageTop);
+    NK = { t: T.map(v => v - vh * .5), exit: T[T.length - 1] - vh * .36 };
+  }
+}
+const lerp = (a, b, t) => a + (b - a) * t, cl = v => v < 0 ? 0 : v > 1 ? 1 : v;
+const smooth = t => t * t * t * (t * (t * 6 - 15) + 10);
+const backOut = t => 1 + 2.70158 * Math.pow(t - 1, 3) + 1.70158 * Math.pow(t - 1, 2);
+const rad = THREE.MathUtils.degToRad;
+let mx = 0, my = 0, tmx = 0, tmy = 0;
+addEventListener('pointermove', e => { tmx = e.clientX / vw - .5; tmy = e.clientY / vh - .5; }, { passive:true });
+
+function frameRig(pxX, pxY, pxW, rx, ry){
+  rig.position.set((pxX - vw / 2) * upp, -(pxY - vh / 2) * upp, 0);
+  rig.scale.setScalar(pxW * upp / rig.userData.w);
+  rig.rotation.set(rad(rx), rad(ry), 0);
+}
+function letters(x){
+  const e = x * x * (3 - 2 * x), s = 1 - smooth(cl((x - .62) / .38));
+  for (const L of LET){
+    L.p.position.copy(L.home).addScaledVector(L.dir, e);
+    L.p.rotation.set(L.rot[0] * x, L.rot[1] * x, L.rot[2] * x);
+    L.p.scale.setScalar(Math.max(s, .0001)); L.p.visible = s > .003;
+  }
+}
+const ps = new THREE.Vector3(), ss = new THREE.Vector3(), qs = new THREE.Quaternion(), qt = new THREE.Quaternion(), qspin = new THREE.Quaternion();
+const eul = new THREE.Euler(), YAX = new THREE.Vector3(0, 1, 0), pv = new THREE.Vector3();
+const clock = new THREE.Clock();
+let hx = 0, hy = 0, hs = 0, haloKey = '', lastY = -1;
+
+// ---- sími: allt er fest við skjáinn (ekki við efnið), svo hreyfingin sé jafn mjúk og á desktop ----
+function setDot(px, py, pz, pxW, rx, ry){
+  dot.position.set((px - vw / 2) * upp, -(py - vh / 2) * upp, pz);
+  const sc = pxW * upp / dotW; dot.scale.set(sc, sc, sc * .62);
+  dot.rotation.set(rad(rx), rad(ry), 0);
+}
+function narrowPath(y, t, wob){
+  const h0 = STOPS[0], xh = cl(y / (vh * .7)), bob = Math.sin(t * 1.1) * 5 * wob;
+  // logoið: situr kyrrt við opnun, lyftist hægt og springur þegar skrollað er
+  frameRig(h0.cx, h0.cy - y * .4 + Math.sin(t * .9) * 4 * wob, h0.w, h0.rx + Math.sin(t * .7) * 1.5 * wob, h0.ry + Math.sin(t * .5) * 3 * wob);
+  letters(xh);
+  rigDot.visible = false; rigDot.position.copy(rigDot.userData.home); rigDot.rotation.set(0, 0, 0);
+  rig.visible = xh < 1;
+
+  const PX = vw / 2, PY = vh * .2, PW = Math.min(vw * .44, 176), yA = vh * .85;
+  const e0 = NK.t[0] - vh * .36, e1 = NK.t[0] - vh * .04;
+  if (y < yA){
+    // punkturinn losnar af i-inu og flýgur upp og út, í átt að áhorfandanum
+    const e = smooth(cl(y / yA));
+    rig.updateMatrixWorld(true); rigDot.matrixWorld.decompose(ps, qs, ss);
+    const tx = (vw * .84 - vw / 2) * upp, ty = -(-vh * .2 - vh / 2) * upp;
+    eul.set(rad(8), rad(-32), 0); qt.setFromEuler(eul);
+    dot.position.set(lerp(ps.x, tx, e), lerp(ps.y, ty, e * e), lerp(ps.z, 760, e));
+    dot.quaternion.slerpQuaternions(qs, qt, e); qspin.setFromAxisAngle(YAX, Math.PI * 3 * e); dot.quaternion.multiply(qspin);
+    const sc = lerp(Math.abs(ss.x), PW * upp / dotW, e); dot.scale.set(sc, sc, sc * lerp(1, .62, e));
+    dot.visible = true;
+  } else if (y < e0){
+    dot.visible = false;
+  } else if (y < NK.exit){
+    // kemur inn að ofan, sest efst á skjáinn og snýst einn hring á milli loforða
+    const e = smooth(cl((y - e0) / (e1 - e0)));
+    let turn = 0; for (let i = 0; i < NK.t.length - 1; i++) turn += smooth(cl((y - NK.t[i] - vh * .12) / Math.max(1, NK.t[i + 1] - NK.t[i] - vh * .24)));
+    setDot(lerp(vw * .18, PX, e), lerp(-vh * .22, PY, e) + bob, lerp(700, 0, e), PW, 8 + Math.sin(t * .8) * 3 * wob, -32 - 320 * (1 - e) + 360 * turn + Math.sin(t * .6) * 5 * wob);
+    dot.visible = true;
+  } else {
+    // kveður: upp og út aftur
+    const u = cl((y - NK.exit) / (vh * .5)), e = smooth(u);
+    setDot(lerp(PX, vw * .86, e), lerp(PY, -vh * .24, e * e) + bob * (1 - e), lerp(0, 760, e), PW, 8, -32 + 360 * (NK.t.length - 1) + 400 * e);
+    dot.visible = u < 1;
+  }
+}
+
+function tick(){
+  const y = scrollY, t = clock.getElapsedTime(), wob = REDUCED ? 0 : 1;
+  mx += (tmx - mx) * .06; my += (tmy - my) * .06;
+  field.position.y = (y * upp * .55) % FH; field.position.x = -mx * 160 * wob; field.rotation.y = mx * .05 * wob;
+
+  if (NARROW) narrowPath(y, t, wob); else {
+  // ---- opnun: stafirnir fljúga inn og punkturinn lendir á i-inu ----
+  const intro = SKIP_INTRO ? 1 : smooth(cl((t - .3) / 2.1)), pd = cl((intro - .45) / .55), eb = backOut(pd);
+  // ---- hero: heilt logo; á skrolli springa stafirnir og punkturinn losnar af i-inu ----
+  const h0 = STOPS[0], b = STOPS[1], heroY = h0.cy - y, xh = cl(y / (b.at * .8));
+  frameRig(h0.cx + mx * 24 * wob, heroY + Math.sin(t * .9) * 6 * wob, h0.w,
+    h0.rx + (1 - intro) * 22 + my * 12 * wob + Math.sin(t * .7) * 2 * wob, h0.ry + (1 - intro) * -80 + mx * 24 * wob + Math.sin(t * .5) * 4 * wob);
+  letters(Math.max(xh, 1 - intro));
+  rigDot.visible = false; rigDot.position.copy(rigDot.userData.home);
+  rigDot.position.y += (1 - eb) * 1500; rigDot.position.z += (1 - eb) * 500; rigDot.rotation.set((1 - eb) * 2, (1 - eb) * Math.PI * 3, 0);
+  rig.visible = xh < 1 && heroY > -vh;
+
+  let i = 0; while (i < STOPS.length - 2 && y > STOPS[i + 1].at) i++;
+  const a = STOPS[i], c = STOPS[i + 1], u = cl((y - a.at) / Math.max(1, c.at - a.at)), e = smooth(u);
+  if (i === 0){
+    rig.updateMatrixWorld(true); rigDot.matrixWorld.decompose(ps, qs, ss);
+    const tx = (c.cx + mx * 26 * wob - vw / 2) * upp, ty = -((c.cy - y) - vh / 2) * upp, st = c.w * upp / dotW;
+    eul.set(rad(c.rx), rad(c.ry), 0); qt.setFromEuler(eul);
+    dot.position.set(lerp(ps.x, tx, e), lerp(ps.y, ty, e), lerp(ps.z, 0, e) + Math.sin(Math.PI * e) * (LITE ? 220 : 520));
+    dot.quaternion.slerpQuaternions(qs, qt, e); qspin.setFromAxisAngle(YAX, Math.PI * 2 * e); dot.quaternion.multiply(qspin);
+    const sc = lerp(Math.abs(ss.x), st, e); dot.scale.set(sc, sc, sc * lerp(1, .62, e)); dot.visible = pd > 0 || y > 4;
+  } else {
+    let pxW, pxY, pxX, pz;
+    if (false){   // (óvirkt) punkturinn skreppur saman við gamla akkerið og sprettur upp við það nýja, svo hann fari aldrei yfir texta
+      const near = u < .5 ? a : c, k = smooth(cl((Math.abs(2 * u - 1) - .1) / .3));
+      pxW = near.w * k; pxX = near.cx; pxY = near.cy - y + Math.sin(t * 1.1) * 5 * wob; pz = 0;
+    } else {
+      pxW = lerp(a.w, c.w, e); pxX = lerp(a.cx, c.cx, e) + mx * 26 * wob; pz = Math.sin(Math.PI * e) * 500;
+      pxY = lerp(a.cy, c.cy, e) - y + Math.sin(t * 1.1) * 8 * wob + my * 18 * wob;
+    }
+    dot.visible = pxW > 3 && pxY > -pxW && pxY < vh + pxW;
+    if (dot.visible){
+      dot.position.set((pxX - vw / 2) * upp, -(pxY - vh / 2) * upp, pz);
+      const sc = pxW * upp / dotW; dot.scale.set(sc, sc, sc * .62);
+      dot.rotation.set(rad(lerp(a.rx, c.rx, e) + my * 16 * wob + Math.sin(t * .8) * 3 * wob), rad(lerp(a.ry, c.ry, e) + mx * 22 * wob + Math.sin(t * .6) * 5 * wob), 0);
+    }
+  }
+  }
+  if (dot.visible){
+    pv.copy(dot.position).project(camera);
+    hx = (pv.x * .5 + .5) * vw; hy = (-pv.y * .5 + .5) * vh; hs = dotW * dot.scale.x / upp * 2.1 * (DIST / (DIST - dot.position.z));
+  } else hs = 0;
+  if (rig.visible && y < 4){ hx = STOPS[0].cx; hy = STOPS[0].cy; hs = STOPS[0].w * 1.05; }
+  const hk = hs.toFixed(1) + '|' + hx.toFixed(0) + '|' + hy.toFixed(0);
+  if (hk !== haloKey){ haloKey = hk; halo.style.transform = 'translate3d(' + (hx - hs / 2).toFixed(1) + 'px,' + (hy - hs / 2).toFixed(1) + 'px,0) scale(' + (hs / 200).toFixed(4) + ')'; }
+  // teikna aðeins þegar eitthvað hreyfist: sparar rafhlöðu og hita í síma
+  if (dot.visible || rig.visible || y !== lastY || t < 4 || !LITE){ renderer.render(scene, camera); lastY = y; }
+  requestAnimationFrame(tick);
+}
+addEventListener('resize', measure); addEventListener('load', measure);
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
+measure();
+document.documentElement.classList.remove('no3d');
+document.documentElement.classList.add('has3d', 'haslogo');
+requestAnimationFrame(tick);
+}
+</script>
+</body>
+</html>

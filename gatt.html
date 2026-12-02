@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="is">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Viss – gátt (vinnusvæði, mockup)</title>
+<meta name="robots" content="noindex">
+<style>
+@font-face{font-family:"Outfit";src:url("assets/Outfit.ttf") format("truetype");font-weight:100 900;font-display:swap}
+:root{
+  --bg:#0a080b; --panel:#131015; --line:rgba(255,255,255,.1); --line2:rgba(255,255,255,.16);
+  --text:#f6f2f5; --muted:#aaa2ab; --faint:#787079; --red:#F22E45; --pink:#FEBACA; --ink:#141216;
+  --r:18px;
+}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Outfit","Avenir Next",system-ui,sans-serif;font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(28px,3.4vw,40px);font-weight:600;letter-spacing:-.03em;line-height:1.1}
+h2{font-size:18px;font-weight:600;letter-spacing:-.01em}
+.tag{font-size:11.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;background:rgba(255,255,255,.08);color:var(--muted);border-radius:6px;padding:5px 9px;white-space:nowrap}
+.tag.warn{background:rgba(242,46,69,.16);color:var(--pink)}
+
+.app{display:grid;grid-template-columns:232px minmax(0,1fr);min-height:100vh}
+.side{border-right:1px solid var(--line);padding:22px 16px;display:grid;align-content:start;gap:28px;position:sticky;top:0;height:100vh}
+.side .logo{display:flex;align-items:center;gap:12px;padding:0 8px}
+.side .logo img{height:30px;width:auto}
+.side .logo span{font-size:13px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--faint)}
+.side nav{display:grid;gap:2px}
+.side nav a{padding:10px 12px;border-radius:10px;color:var(--muted);font-weight:500;font-size:15.5px;display:flex;justify-content:space-between;align-items:center}
+.side nav a:hover{color:#fff;background:rgba(255,255,255,.04)}
+.side nav a[aria-current]{background:rgba(255,255,255,.08);color:#fff}
+.side nav a i{font-style:normal;font-size:11px;color:var(--faint)}
+.side .back{margin-top:auto;font-size:14px;color:var(--faint);padding:0 12px}
+.side .back:hover{color:#fff}
+
+main{padding:clamp(20px,3vw,40px);display:grid;gap:22px;align-content:start;max-width:1180px;width:100%}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px}
+.top p{color:var(--muted);margin-top:6px}
+.seg{display:inline-grid;grid-auto-flow:column;gap:3px;background:rgba(255,255,255,.07);border-radius:11px;padding:3px}
+.seg button{border:0;background:none;border-radius:8px;min-height:38px;padding:0 16px;font:500 14.5px "Outfit",sans-serif;color:var(--muted);cursor:pointer}
+.seg button[aria-pressed="true"]{background:#fff;color:var(--ink);font-weight:600}
+.note{border:1px dashed rgba(255,255,255,.28);border-radius:12px;padding:12px 16px;color:var(--muted);font-size:14.5px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:22px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.kpi{display:grid;gap:6px}
+.kpi span{font-size:13.5px;color:var(--muted)}
+.kpi b{font-size:clamp(30px,3.2vw,42px);font-weight:600;letter-spacing:-.035em;line-height:1;font-variant-numeric:tabular-nums}
+.kpi small{font-size:13.5px;color:var(--faint)}
+.two{display:grid;grid-template-columns:1.25fr 1fr;gap:14px}
+.card-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px}
+.card-top p{font-size:13.5px;color:var(--faint)}
+
+/* dálkarit: ein röð, þunnir dálkar, ávalir endar, gildi við bendil */
+.cols{display:grid;grid-template-columns:repeat(7,1fr);gap:10px;align-items:end;height:200px;border-bottom:1px solid var(--line2);padding-inline:4px}
+.col{position:relative;height:100%;display:grid;align-items:end;justify-items:center;cursor:default}
+.col i{display:block;width:min(28px,62%);height:var(--h);background:#f6f2f5;border-radius:4px 4px 0 0;transition:opacity .15s}
+.cols:hover .col i{opacity:.4}
+.cols .col:hover i,.cols .col:focus-visible i{opacity:1}
+.col u{position:absolute;bottom:calc(var(--h) + 8px);text-decoration:none;font-size:13px;font-weight:600;font-variant-numeric:tabular-nums;background:#fff;color:var(--ink);border-radius:6px;padding:3px 7px;opacity:0;transition:opacity .15s;white-space:nowrap;pointer-events:none}
+.col:hover u,.col:focus-visible u,.col.max u{opacity:1}
+.col.max u{background:none;color:var(--text);padding:0}
+.col.max:hover u{background:#fff;color:var(--ink);padding:3px 7px}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:10px;padding:8px 4px 0;font-size:12.5px;color:var(--faint);text-align:center}
+
+.bars{display:grid;gap:16px}
+.bar{display:grid;grid-template-columns:1fr auto;gap:6px 14px;align-items:baseline;font-size:15px}
+.bar b{font-variant-numeric:tabular-nums;font-size:16px;font-weight:600}
+.bar b small{font-weight:400;color:var(--faint);font-size:13px;margin-left:6px}
+.bar i{grid-column:1/-1;height:6px;border-radius:999px;background:rgba(255,255,255,.1);overflow:hidden;display:block}
+.bar i::after{content:"";display:block;height:100%;width:var(--w);border-radius:999px;background:#f6f2f5}
+.bar em{font-style:normal;color:var(--faint);font-size:13px;margin-left:8px;font-family:ui-monospace,Menlo,monospace}
+
+.funnel{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.funnel div{padding:18px;display:grid;gap:4px;position:relative}
+.funnel div+div{border-left:1px solid var(--line)}
+.funnel span{font-size:13.5px;color:var(--muted)}
+.funnel b{font-size:26px;font-weight:600;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.funnel small{font-size:13px;color:var(--faint)}
+
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:12px 10px;border-top:1px solid var(--line)}
+th{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);border-top:0;padding-top:0}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+td code{font-family:ui-monospace,Menlo,monospace;font-size:13.5px;color:var(--muted)}
+details summary{cursor:pointer;color:var(--muted);font-size:14px;margin-top:14px}
+details table{margin-top:12px}
+
+@media (max-width:900px){
+  .app{grid-template-columns:1fr}
+  .side{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line);grid-auto-flow:row;gap:14px;padding:14px 16px}
+  .side nav{grid-auto-flow:column;grid-auto-columns:max-content;overflow-x:auto;scrollbar-width:none}
+  .side nav a i{display:none}
+  .side .back{display:none}
+  .kpis{grid-template-columns:1fr 1fr}
+  .two{grid-template-columns:1fr}
+  .funnel{grid-template-columns:1fr 1fr}
+  .funnel div:nth-child(3){border-left:0}
+  .funnel div:nth-child(n+3){border-top:1px solid var(--line)}
+}
+
+#tillaga{position:fixed;left:14px;bottom:14px;z-index:60;font:600 11.5px/1 "Outfit",system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#f6f2f5;background:rgba(20,16,22,.88);border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:9px 13px;pointer-events:none}
+@media (max-width:900px){#tillaga{left:50%;transform:translateX(-50%);bottom:12px;font-size:9.5px;padding:6px 10px;white-space:nowrap;opacity:.9}}
+</style>
+</head>
+<body>
+<div id="tillaga">Tillaga að nýjum vef · ekki opinber síða Viss</div>
+<div class="app">
+  <aside class="side">
+    <a class="logo" href="index.html"><img src="assets/viss-logo-white.svg" alt="Viss"><span>Gátt</span></a>
+    <nav aria-label="Vinnusvæði">
+      <a href="#">Yfirlit <i>væntanlegt</i></a>
+      <a href="#" aria-current="page">QR-mælingar</a>
+      <a href="#">Herferðir <i>væntanlegt</i></a>
+      <a href="#">Tryggingar <i>væntanlegt</i></a>
+      <a href="#">Tjón <i>væntanlegt</i></a>
+    </nav>
+    <a class="back" href="index.html">← Til baka á viss.is</a>
+  </aside>
+
+  <main>
+    <div class="top">
+      <div>
+        <h1>QR-mælingar</h1>
+        <p>Pásuskjár · skannanir og leiðin að kaupum</p>
+      </div>
+      <div class="seg" role="group" aria-label="Tímabil">
+        <button type="button" aria-pressed="true" data-r="7">7 dagar</button>
+        <button type="button" aria-pressed="false" data-r="30">30 dagar</button>
+      </div>
+    </div>
+
+    <div class="note"><span class="tag warn">Sýnidæmi</span>Þetta eru ekki raunverulegar tölur. Gáttin tengist teljaranum þegar hún fer í loftið.</div>
+
+    <div class="kpis">
+      <div class="card kpi"><span>Skannanir</span><b id="k1">859</b><small>af pásuskjá</small></div>
+      <div class="card kpi"><span>Heimsóknir á viss.is</span><b id="k2">731</b><small id="k2s">85% af skönnunum</small></div>
+      <div class="card kpi"><span>Notuðu reiknivél</span><b id="k3">298</b><small id="k3s">41% af heimsóknum</small></div>
+      <div class="card kpi"><span>Hófu kaup</span><b id="k4">54</b><small id="k4s">18% af þeim sem reiknuðu</small></div>
+    </div>
+
+    <div class="two">
+      <div class="card">
+        <div class="card-top"><h2>Skannanir á dag</h2><p id="range-l">Síðustu 7 dagar</p></div>
+        <div class="cols" id="cols" role="img" aria-label="Skannanir á dag, sjá töflu fyrir neðan"></div>
+        <div class="days" id="days"></div>
+        <details><summary>Sýna sem töflu</summary>
+          <table><thead><tr><th>Dagur</th><th class="n">Skannanir</th></tr></thead><tbody id="dtable"></tbody></table>
+        </details>
+      </div>
+      <div class="card">
+        <div class="card-top"><h2>Eftir útgáfu pásuskjás</h2><p>Hver útgáfa á sinn QR-kóða</p></div>
+        <div class="bars" id="bars"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-top"><h2>Leiðin að kaupum</h2><p>Frá skönnun að hafinni tryggingu</p></div>
+      <div class="funnel">
+        <div><span>Skannanir</span><b id="f1">859</b><small>upphaf</small></div>
+        <div><span>Heimsóknir á viss.is</span><b id="f2">731</b><small id="f2s">85% halda áfram</small></div>
+        <div><span>Notuðu reiknivél</span><b id="f3">298</b><small id="f3s">41% halda áfram</small></div>
+        <div><span>Hófu kaup</span><b id="f4">54</b><small id="f4s">18% halda áfram</small></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-top"><h2>Útgáfur</h2><p>Slóð teljarans vísar áfram á viss.is með merkingu</p></div>
+      <table>
+        <thead><tr><th>Útgáfa</th><th>Texti á skjá</th><th>Slóð</th><th class="n">Skannanir</th><th class="n">Hlutfall</th></tr></thead>
+        <tbody id="vtable"></tbody>
+      </table>
+    </div>
+  </main>
+</div>
+
+<script>
+(function(){
+  /* SÝNIGÖGN: ekki úr teljaranum. */
+  var V=[['A','Taktu pásu. Ekki sénsinn.','/a'],['B','Taktu pásu frá áhyggjunum.','/b'],['D','Ertu viss? Þá er pásan áhyggjulaus.','/d']];
+  var D={
+    7:{days:['Mán','Þri','Mið','Fim','Fös','Lau','Sun'],scans:[96,104,118,131,152,139,119],ver:[412,260,187],visits:731,calc:298,buy:54,label:'Síðustu 7 dagar'},
+    30:{days:['V. 1','V. 2','V. 3','V. 4','V. 5','',''],scans:[612,704,781,859,418,0,0],ver:[1602,1048,724],visits:2836,calc:1121,buy:197,label:'Síðustu 30 dagar, eftir vikum'}
+  };
+  var $=function(id){return document.getElementById(id)},kr=function(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'.')},pc=function(a,b){return Math.round(a/b*100)+'%'};
+  function draw(r){
+    var d=D[r],tot=d.ver.reduce(function(a,b){return a+b},0),mx=Math.max.apply(null,d.scans);
+    $('range-l').textContent=d.label;
+    $('k1').textContent=$('f1').textContent=kr(tot);$('k2').textContent=$('f2').textContent=kr(d.visits);
+    $('k3').textContent=$('f3').textContent=kr(d.calc);$('k4').textContent=$('f4').textContent=kr(d.buy);
+    $('k2s').textContent=pc(d.visits,tot)+' af skönnunum';$('k3s').textContent=pc(d.calc,d.visits)+' af heimsóknum';$('k4s').textContent=pc(d.buy,d.calc)+' af þeim sem reiknuðu';
+    $('f2s').textContent=pc(d.visits,tot)+' halda áfram';$('f3s').textContent=pc(d.calc,d.visits)+' halda áfram';$('f4s').textContent=pc(d.buy,d.calc)+' halda áfram';
+    var c='',dl='',dt='';
+    d.scans.forEach(function(v,i){
+      if(!d.days[i]){c+='<div></div>';dl+='<span></span>';return}
+      c+='<div class="col'+(v===mx?' max':'')+'" tabindex="0" style="--h:'+(v/mx*82)+'%" aria-label="'+d.days[i]+': '+kr(v)+' skannanir"><u>'+kr(v)+'</u><i></i></div>';
+      dl+='<span>'+d.days[i]+'</span>';dt+='<tr><td>'+d.days[i]+'</td><td class="n">'+kr(v)+'</td></tr>';
+    });
+    $('cols').innerHTML=c;$('days').innerHTML=dl;$('dtable').innerHTML=dt;
+    var b='',vt='',vm=Math.max.apply(null,d.ver);
+    V.forEach(function(v,i){
+      b+='<div class="bar" style="--w:'+(d.ver[i]/vm*100)+'%"><span>'+v[0]+' · '+v[1]+'</span><b>'+kr(d.ver[i])+'<small>'+pc(d.ver[i],tot)+'</small></b><i></i></div>';
+      vt+='<tr><td>'+v[0]+'</td><td>'+v[1]+'</td><td><code>'+v[2]+'</code></td><td class="n">'+kr(d.ver[i])+'</td><td class="n">'+pc(d.ver[i],tot)+'</td></tr>';
+    });
+    $('bars').innerHTML=b;$('vtable').innerHTML=vt;
+  }
+  document.querySelectorAll('.seg button').forEach(function(x){x.addEventListener('click',function(){
+    document.querySelectorAll('.seg button').forEach(function(y){y.setAttribute('aria-pressed',y===x)});draw(x.dataset.r);
+  })});
+  draw(7);
+})();
+</script>
+</body>
+</html>
